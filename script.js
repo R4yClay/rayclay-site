@@ -3,7 +3,7 @@
  */
 const SITE_CONFIG = {
   brandName: 'RayClay Studio',
-  telegramUsername: 'Pb02_47',
+  telegramUsername: 'ray_clayb',
   phoneDisplay: '+7 (911) 744-84-94',
   phoneHref: '+79117448494',
   legalNote: 'Санкт-Петербург и Ленинградская область • Работаем официально по договору и чеку',
