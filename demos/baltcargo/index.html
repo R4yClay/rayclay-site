@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>БалтТрансКарго — Грузоперевозки и аренда спецтехники в СПб, ЛО и по РФ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --white: #ffffff;
+      --blue: #1d4ed8;
+      --dark: #0f172a;
+      --yellow: #facc15;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Onest', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    .demo-bar { background: #0b1120; color: #e2e8f0; font-size: 0.82rem; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .demo-bar .back-link { color: #34d399; font-weight: 700; }
+    .demo-bar .order-link { background: #10b981; color: #04150e; padding: 5px 12px; border-radius: 999px; font-weight: 700; }
+    .container { width: min(1160px, calc(100% - 36px)); margin: 0 auto; }
+    header { background: var(--dark); color: #fff; }
+    .nav { height: 70px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+    .logo-tag { background: var(--yellow); color: #0f172a; padding: 4px 8px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+    .track-box { display: flex; gap: 6px; }
+    .track-box input { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 8px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; width: 170px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 9px; font-family: inherit; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-yellow { background: var(--yellow); color: #0f172a; padding: 8px 14px; }
+
+    .track-toast { background: #dbeafe; border-bottom: 1px solid #93c5fd; color: #1e3a8a; padding: 10px 0; font-size: 0.86rem; font-weight: 600; display: none; }
+    .hero { padding: 48px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: center; }
+    h1 { font-size: clamp(2rem, 3.6vw, 2.95rem); line-height: 1.12; margin: 12px 0 16px; }
+    .badge { display: inline-block; background: #dbeafe; color: var(--blue); padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .lead { color: var(--muted); margin: 0 0 24px; }
+
+    .freight-calc { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: 0 18px 40px rgba(15,23,42,0.08); }
+    .freight-calc h3 { margin: 0 0 14px; font-size: 1.25rem; }
+    .lbl { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin: 12px 0 6px; }
+    select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; font-size: 0.92rem; font-weight: 600; }
+    .trucks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .truck-btn { background: var(--bg); border: 1px solid var(--border); padding: 10px 8px; border-radius: 9px; font-family: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .truck-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .rate-box { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 14px; padding: 14px; background: var(--bg); border-radius: 12px; }
+    .rate-box strong { font-size: 1.65rem; color: var(--blue); font-family: 'JetBrains Mono', monospace; }
+
+    .fleet { padding: 20px 0 60px; }
+    .fleet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .fcard { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .fcard strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .fcard span { font-size: 0.83rem; color: var(--muted); }
+    footer { padding: 24px 0; text-align: center; font-size: 0.83rem; color: var(--muted); border-top: 1px solid var(--border); background: var(--white); }
+    @media (max-width: 900px) { .hero-grid, .fleet-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Демо-проект витрины <strong>RayClay Studio</strong> (сайт логистики и спецтехники)</span>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <a href="../../index.html#cases" class="back-link">← Назад в портфолио</a>
+      <a href="../../index.html#contact" class="order-link">Заказать сайт</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-tag">BTK</span> БалтТрансКарго • СПб</a>
+      <div class="track-box">
+        <input type="text" id="trackInput" value="BT-4092" aria-label="Номер накладной" />
+        <button type="button" class="btn btn-yellow" id="trackBtn">Где груз?</button>
+      </div>
+    </div>
+  </header>
+  <div class="track-toast" id="trackToast">
+    <div class="container">📦 Накладная <strong>BT-4092</strong>: Фура 20т прошла Тверь по трассе М-11 → прибытие на склад в Шушарах сегодня в 19:40.</div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Свой автопарк 38 машин • ЭДО Диадок и НДС 20%</span>
+        <h1>Доставка грузов и подача спецтехники по СПб, Ленобласти и России точно в слот</h1>
+        <p class="lead">Подача машины на погрузку в промзоны Шушары, Парнас, Всеволожск и порт Усть-Луга от 2 часов. Полное страхование груза на 10 млн ₽ и закрывающие документы день в день.</p>
+        <div style="display:flex;gap:16px;font-weight:700;font-size:0.9rem;color:var(--blue);flex-wrap:wrap;">
+          <span>✓ Пропуска в центр СПб</span>
+          <span>✓ GPS-трекинг каждого рейса</span>
+          <span>✓ Отсрочка платежа постоянным клиентам</span>
+        </div>
+      </div>
+
+      <div class="freight-calc">
+        <h3>Экспресс-расчёт ставки рейса</h3>
+        <span class="lbl">1. Направление из Санкт-Петербурга</span>
+        <select id="routeSelect">
+          <option value="120">По СПб и Ленобласти (Всеволожск / Гатчина / Выборг)</option>
+          <option value="710" selected>Санкт-Петербург → Москва (М-11)</option>
+          <option value="440">Санкт-Петербург → Петрозаводск</option>
+          <option value="1150">Санкт-Петербург → Казань</option>
+        </select>
+
+        <span class="lbl">2. Тип транспорта</span>
+        <div class="trucks" id="truckGroup">
+          <button type="button" class="truck-btn" data-km="38">Газель 1.5 т</button>
+          <button type="button" class="truck-btn active" data-km="64">Пятитонник</button>
+          <button type="button" class="truck-btn" data-km="96">Еврофура 20 т</button>
+        </div>
+
+        <div class="rate-box">
+          <span>Ставка рейса с НДС:</span>
+          <strong id="freightOut">45 400 ₽</strong>
+        </div>
+        <button type="button" class="btn btn-blue" style="width:100%" onclick="this.textContent='✓ Заявка у диспетчера — перезвоним за 3 минуты'">Забронировать машину на рейс</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="fleet">
+    <div class="container fleet-grid">
+      <div class="fcard"><strong>Тентованные фуры 20 т</strong><span>92 м³, верхняя и боковая погрузка, 33 европаллеты</span></div>
+      <div class="fcard"><strong>Рефрижераторы -20…+12°C</strong><span>Продукты, цветы и фармацевтика с термочеком</span></div>
+      <div class="fcard"><strong>Манипуляторы 5–10 т</strong><span>Перевозка бытовок, стройматериалов и станков по ЛО</span></div>
+      <div class="fcard"><strong>Тралы для негабарита</strong><span>Перевозка экскаваторов и металлоконструкций</span></div>
+    </div>
+  </section>
+
+  <footer>БалтТрансКарго — демо-макет логистического сайта от <a href="../../index.html" style="color:var(--blue);font-weight:700;">RayClay Studio</a></footer>
+
+  <script>
+    if (window.self !== window.top) document.querySelector('.demo-bar').style.display = 'none';
+    document.getElementById('trackBtn').addEventListener('click', () => {
+      document.getElementById('trackToast').style.display = 'block';
+    });
+    const routeSelect = document.getElementById('routeSelect');
+    const freightOut = document.getElementById('freightOut');
+    function calcFreight() {
+      const km = Number(routeSelect.value);
+      const rate = Number(document.querySelector('#truckGroup .truck-btn.active').dataset.km);
+      const total = Math.max(6500, Math.round((km * rate) / 100) * 100);
+      freightOut.textContent = total.toLocaleString('ru-RU') + ' ₽';
+    }
+    routeSelect.addEventListener('change', calcFreight);
+    document.querySelectorAll('#truckGroup .truck-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#truckGroup .truck-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        calcFreight();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФОРМА — Кухни и корпусная мебель на заказ от фабрики в СПб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --white: #ffffff;
+      --ink: #1e1c1a;
+      --muted: #6e675f;
+      --olive: #4a5d4e;
+      --sand: #e9e1d4;
+      --border: #e2d9cb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Onest', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    .demo-bar { background: #181615; color: #f3efe9; font-size: 0.82rem; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .demo-bar .back-link { color: #34d399; font-weight: 700; }
+    .demo-bar .order-link { background: #10b981; color: #04150e; padding: 5px 12px; border-radius: 999px; font-weight: 700; }
+    .container { width: min(1160px, calc(100% - 36px)); margin: 0 auto; }
+    header { background: var(--white); border-bottom: 1px solid var(--border); }
+    .nav { height: 70px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.14em; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; }
+    .btn-olive { background: var(--olive); color: #fff; }
+    .btn-sand { background: var(--sand); color: var(--ink); }
+
+    .hero { padding: 48px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: center; }
+    .badge { display: inline-block; background: var(--sand); padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.12; margin: 0 0 16px; }
+    .lead { color: var(--muted); margin: 0 0 24px; }
+
+    /* Интерактивный визуальный конфигуратор фасадов */
+    .config-card { background: var(--white); border: 1px solid var(--border); border-radius: 22px; padding: 24px; box-shadow: 0 20px 50px rgba(30,28,26,0.06); }
+    .kitchen-render { background: #f2ede4; border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .swatch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .swatches { display: flex; gap: 10px; }
+    .swatch { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #ccc; cursor: pointer; }
+    .swatch.active { box-shadow: 0 0 0 2.5px var(--ink); }
+    .layout-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .lbtn { background: var(--bg); border: 1px solid var(--border); padding: 9px; border-radius: 9px; font-family: inherit; font-weight: 600; font-size: 0.83rem; cursor: pointer; }
+    .lbtn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .calc-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .calc-foot strong { font-size: 1.55rem; }
+    .note-ok { display: none; margin-top: 12px; padding: 10px; border-radius: 9px; background: #e6f4ea; color: #1e4620; font-size: 0.84rem; font-weight: 600; }
+
+    .perks { padding: 44px 0 60px; }
+    .perks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .perk { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .perk h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .perk p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    footer { padding: 26px 0; text-align: center; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); }
+    @media (max-width: 900px) { .hero-grid, .perks-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Демо-проект витрины <strong>RayClay Studio</strong> (сайт мебельного производства с конфигуратором)</span>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <a href="../../index.html#cases" class="back-link">← Назад в портфолио</a>
+      <a href="../../index.html#contact" class="order-link">Заказать похожий сайт</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Ф О Р М А</a>
+      <span style="font-size:0.86rem;color:var(--muted);">Собственный цех в Санкт-Петербурге • Замер 0 ₽</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Производство на Парнасе • Срок изготовления 21 день</span>
+        <h1>Кухни в потолок по вашим размерам без салонной наценки 70%</h1>
+        <p class="lead">Фурнитура с доводчиками на 100 000 циклов, влагостойкие столешницы HPL и бесплатный 3D-проект у вас дома с образцами фасадов.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-olive" onclick="document.getElementById('measureOk').style.display='block'">Вызвать дизайнера-замерщика</button>
+          <span class="btn btn-sand">Рассрочка 0% на 10 мес.</span>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <div class="kitchen-render">
+          <svg viewBox="0 0 440 210" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Верхние шкафы в потолок -->
+            <g id="upperCabinets" fill="#4A5D4E" stroke="#1E1C1A" stroke-width="2">
+              <rect x="30" y="18" width="76" height="68" rx="3"/>
+              <rect x="106" y="18" width="76" height="68" rx="3"/>
+              <rect x="182" y="18" width="76" height="68" rx="3"/>
+              <rect x="258" y="18" width="76" height="68" rx="3"/>
+            </g>
+            <!-- Фартук под камень -->
+            <rect x="30" y="86" width="304" height="42" fill="#EAE4DA"/>
+            <!-- Столешница -->
+            <rect id="countertop" x="26" y="125" width="312" height="8" rx="2" fill="#C49A6C"/>
+            <!-- Нижние фасады -->
+            <g id="lowerCabinets" fill="#4A5D4E" stroke="#1E1C1A" stroke-width="2">
+              <rect x="30" y="133" width="76" height="62" rx="3"/>
+              <rect x="106" y="133" width="76" height="62" rx="3"/>
+              <rect x="182" y="133" width="76" height="62" rx="3"/>
+              <rect x="258" y="133" width="76" height="62" rx="3"/>
+            </g>
+            <!-- Пенал с духовкой -->
+            <rect id="tallCabinet" x="334" y="18" width="76" height="177" rx="3" fill="#4A5D4E" stroke="#1E1C1A" stroke-width="2"/>
+            <rect x="344" y="88" width="56" height="42" rx="3" fill="#1E1C1A"/>
+          </svg>
+        </div>
+
+        <div class="swatch-row">
+          <strong style="font-size:0.88rem;">Примерить цвет матовых фасадов:</strong>
+          <div class="swatches" id="swatchGroup">
+            <button type="button" class="swatch active" style="background:#4A5D4E" data-color="#4A5D4E" title="Шалфей"></button>
+            <button type="button" class="swatch" style="background:#DED6C8" data-color="#DED6C8" title="Кашемир"></button>
+            <button type="button" class="swatch" style="background:#2C353D" data-color="#2C353D" title="Графит"></button>
+            <button type="button" class="swatch" style="background:#EFEFEF" data-color="#EFEFEF" title="Белый снег"></button>
+          </div>
+        </div>
+
+        <div class="layout-btns" id="kLayout">
+          <button type="button" class="lbtn active" data-price="148000">Прямая (2.8 м)</button>
+          <button type="button" class="lbtn" data-price="196000">Угловая (3.8 м)</button>
+          <button type="button" class="lbtn" data-price="254000">П-образная / Остров</button>
+        </div>
+
+        <div class="calc-foot">
+          <div>
+            <small style="color:var(--muted);display:block;">Стоимость с доставкой и сборкой:</small>
+            <strong id="kPrice">148 000 ₽</strong>
+          </div>
+          <button type="button" class="btn btn-olive" id="kSendBtn">Закрепить расчёт</button>
+        </div>
+        <div class="note-ok" id="measureOk">✅ Конфигурация сохранена! Клиент оставляет телефон и получает 3D-визуализацию под точные габариты своей кухни.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="perks">
+    <div class="container perks-grid">
+      <div class="perk"><h3>Лазерная кромка PUR</h3><p>Фасады не боятся пара над плитой и кипятка — швы герметичны и незаметны глазу.</p></div>
+      <div class="perk"><h3>Сборка за 1 день с пылесосом</h3><p>Штатные монтажники подключают всю встраиваемую технику и оставляют чистую кухню.</p></div>
+      <div class="perk"><h3>Гарантия 5 лет в договоре</h3><p>Прямой договор с фабрикой в Санкт-Петербурге без фирм-однодневок.</p></div>
+    </div>
+  </section>
+
+  <footer>ФОРМА — демо-макет сайта мебельной фабрики от <a href="../../index.html" style="color:var(--olive);font-weight:700;">RayClay Studio</a></footer>
+
+  <script>
+    if (window.self !== window.top) document.querySelector('.demo-bar').style.display = 'none';
+    document.querySelectorAll('#swatchGroup .swatch').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('#swatchGroup .swatch').forEach((s) => s.classList.remove('active'));
+        sw.classList.add('active');
+        const c = sw.dataset.color;
+        document.getElementById('upperCabinets').setAttribute('fill', c);
+        document.getElementById('lowerCabinets').setAttribute('fill', c);
+        document.getElementById('tallCabinet').setAttribute('fill', c);
+      });
+    });
+    document.querySelectorAll('#kLayout .lbtn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#kLayout .lbtn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.getElementById('kPrice').textContent = Number(btn.dataset.price).toLocaleString('ru-RU') + ' ₽';
+      });
+    });
+    document.getElementById('kSendBtn').addEventListener('click', () => {
+      document.getElementById('measureOk').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

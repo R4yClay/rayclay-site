@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ВкусДомой — Мобильное приложение доставки еды без комиссии агрегаторов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #ef4444;
+      --green: #16a34a;
+      --dark: #18181b;
+      --bg: #fff8f3;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Onest', sans-serif; background: linear-gradient(135deg, #1c1210, #2b1814); color: #fff; min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    .demo-bar { background: #0e0908; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.82rem; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .demo-bar .back-link { color: #34d399; font-weight: 700; }
+    .demo-bar .order-link { background: #10b981; color: #04150e; padding: 5px 12px; border-radius: 999px; font-weight: 700; }
+
+    .stage { width: min(1100px, calc(100% - 36px)); margin: 0 auto; padding: 40px 0; display: grid; grid-template-columns: 1fr 375px; gap: 44px; align-items: center; }
+    .tag { background: rgba(239,68,68,0.2); color: #fca5a5; padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .pitch h1 { font-size: clamp(2rem, 3.4vw, 2.85rem); line-height: 1.12; margin: 16px 0; }
+    .pitch p { color: #d6c5be; font-size: 1.02rem; }
+    .pitch ul { color: #f5ebe6; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; }
+
+    .phone {
+      background: var(--bg);
+      color: var(--dark);
+      border-radius: 36px;
+      border: 8px solid #2f201c;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+      overflow: hidden;
+      height: 655px;
+      display: flex;
+      flex-direction: column;
+    }
+    .p-head { background: #fff; padding: 18px 16px 12px; border-bottom: 1px solid #f1e4da; }
+    .p-head small { color: var(--green); font-weight: 700; font-size: 0.75rem; }
+    .p-head h2 { margin: 3px 0 8px; font-size: 1.15rem; }
+    .free-bar { background: #fef2f2; border-radius: 10px; padding: 8px 10px; font-size: 0.76rem; font-weight: 700; color: #991b1b; }
+    .progress { height: 5px; background: #fee2e2; border-radius: 99px; margin-top: 5px; overflow: hidden; }
+    .progress > div { height: 100%; background: var(--red); width: 65%; transition: width 0.2s; }
+
+    .cats { display: flex; gap: 6px; padding: 10px 16px 4px; }
+    .cat { background: #fff; border: 1px solid #eadcd2; padding: 6px 12px; border-radius: 999px; font-family: inherit; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .cat.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .menu-list { padding: 8px 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 9px; }
+    .dish { background: #fff; border: 1px solid #f1e4da; border-radius: 14px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .dish-ico { font-size: 1.6rem; }
+    .dish-info { flex: 1; }
+    .dish-info strong { display: block; font-size: 0.9rem; }
+    .dish-info small { color: #78716c; font-size: 0.76rem; }
+    .plus-btn { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; padding: 7px 11px; border-radius: 10px; font-family: inherit; font-weight: 800; cursor: pointer; white-space: nowrap; }
+
+    .cart-foot { padding: 12px 16px 16px; background: #fff; border-top: 1px solid #f1e4da; }
+    .pay-btn { width: 100%; background: var(--red); color: #fff; border: none; padding: 13px; border-radius: 13px; font-family: inherit; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+    .courier-status { display: none; margin-top: 8px; background: #dcfce7; color: #14532d; padding: 8px 10px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; text-align: center; }
+    @media (max-width: 860px) { .stage { grid-template-columns: 1fr; justify-items: center; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Демо-проект витрины <strong>RayClay Studio</strong> (приложение доставки еды и ресторана)</span>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <a href="../../index.html#cases" class="back-link">← Назад в портфолио</a>
+      <a href="../../index.html#contact" class="order-link">Заказать приложение доставки</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="pitch">
+      <span class="tag">Экономия 25–35% с каждого заказа • Своя доставка</span>
+      <h1>ВкусДомой — собственное приложение доставки пиццы, суши и пекарни</h1>
+      <p>Переводите постоянных гостей из дорогих агрегаторов в своё приложение с оплатой по СБП, промокодами и отслеживанием курьера.</p>
+      <ul>
+        <li>Прогресс-бар до бесплатной доставки поднимает средний чек заказа на 20–25%.</li>
+        <li>Оплата по СБП с комиссией всего 0,4–0,7% вместо 30% комиссии агрегатора.</li>
+        <li>Заказы сразу печатаются на кухне или падают в iiko / Frontpad / Telegram.</li>
+      </ul>
+    </div>
+
+    <div class="phone">
+      <div class="p-head">
+        <small>🛵 Доставка за 32 мин • Приморский район / Мурино</small>
+        <h2>ВкусДомой</h2>
+        <div class="free-bar">
+          <span id="freeText">До бесплатной доставки осталось 310 ₽</span>
+          <div class="progress"><div id="freeBar"></div></div>
+        </div>
+      </div>
+
+      <div class="cats">
+        <button class="cat active">🍕 Пицца из печи</button>
+        <button class="cat">🍣 Роллы</button>
+        <button class="cat">🥤 Напитки</button>
+      </div>
+
+      <div class="menu-list">
+        <div class="dish">
+          <span class="dish-ico">🍕</span>
+          <div class="dish-info"><strong>Пепперони на римском тесте</strong><small>30 см • моцарелла, пикантная салями</small></div>
+          <button class="plus-btn" data-p="690">+ 690 ₽</button>
+        </div>
+        <div class="dish">
+          <span class="dish-ico">🧀</span>
+          <div class="dish-info"><strong>Четыре сыра с грушей</strong><small>30 см • горгонзола, пармезан, мёд</small></div>
+          <button class="plus-btn" data-p="740">+ 740 ₽</button>
+        </div>
+        <div class="dish">
+          <span class="dish-ico">🍱</span>
+          <div class="dish-info"><strong>Филадельфия с лососем</strong><small>8 шт. • охлаждённый лосось, крем-чиз</small></div>
+          <button class="plus-btn" data-p="590">+ 590 ₽</button>
+        </div>
+        <div class="dish">
+          <span class="dish-ico">🥤</span>
+          <div class="dish-info"><strong>Домашний морс из брусники</strong><small>0.5 л • собственная варка</small></div>
+          <button class="plus-btn" data-p="160">+ 160 ₽</button>
+        </div>
+      </div>
+
+      <div class="cart-foot">
+        <button class="pay-btn" id="foodPayBtn">Оплатить по СБП • <span id="foodSum">690</span> ₽</button>
+        <div class="courier-status" id="courierMsg">🔥 Заказ передан на кухню! Курьер привезёт к 18:15.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.self !== window.top) document.querySelector('.demo-bar').style.display = 'none';
+    let foodTotal = 690;
+    const target = 1000;
+    function renderCart() {
+      document.getElementById('foodSum').textContent = foodTotal.toLocaleString('ru-RU');
+      const pct = Math.min(100, Math.round((foodTotal / target) * 100));
+      document.getElementById('freeBar').style.width = pct + '%';
+      document.getElementById('freeText').textContent = foodTotal >= target
+        ? '🎉 Бесплатная доставка активирована!'
+        : `До бесплатной доставки осталось ${target - foodTotal} ₽`;
+    }
+    document.querySelectorAll('.plus-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        foodTotal += Number(btn.dataset.p);
+        renderCart();
+      });
+    });
+    document.getElementById('foodPayBtn').addEventListener('click', () => {
+      document.getElementById('courierMsg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

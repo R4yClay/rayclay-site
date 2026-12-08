@@ -402,6 +402,39 @@ img {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+.showcase-tabs-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.showcase-tabs-4 .showcase-tab {
+  font-size: 0.78rem;
+  padding: 9px 5px;
+  white-space: nowrap;
+}
+
+.pane-open-link {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.pane-open-link:hover {
+  text-decoration: underline;
+}
+
+.hero-live-frame {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.hero-viewport {
+  height: 270px;
+  aspect-ratio: auto !important;
+}
+
 .showcase-pane {
   display: none;
 }

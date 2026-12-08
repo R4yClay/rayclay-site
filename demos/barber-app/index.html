@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARBER CLUB — Мобильное приложение онлайн-записи к мастерам</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --zinc: #18181b;
+      --zinc-2: #27272a;
+      --lime: #a3e635;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Onest', sans-serif; background: radial-gradient(circle at 75% 20%, #1e2912, var(--bg) 55%); color: var(--text); min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    .demo-bar { background: #050507; border-bottom: 1px solid rgba(255,255,255,0.09); font-size: 0.82rem; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .demo-bar .back-link { color: #34d399; font-weight: 700; }
+    .demo-bar .order-link { background: #10b981; color: #04150e; padding: 5px 12px; border-radius: 999px; font-weight: 700; }
+
+    .stage { width: min(1100px, calc(100% - 36px)); margin: 0 auto; padding: 40px 0; display: grid; grid-template-columns: 1fr 370px; gap: 44px; align-items: center; }
+    .tag { background: rgba(163,230,53,0.16); color: var(--lime); padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .pitch h1 { font-size: clamp(2rem, 3.4vw, 2.85rem); line-height: 1.12; margin: 16px 0; }
+    .pitch p { color: var(--muted); font-size: 1.02rem; }
+    .pitch ul { color: #e4e4e7; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; }
+
+    .phone {
+      background: #111114;
+      border-radius: 36px;
+      border: 8px solid #27272a;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.65);
+      overflow: hidden;
+      height: 650px;
+      display: flex;
+      flex-direction: column;
+    }
+    .p-top { padding: 20px 18px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .p-top small { color: var(--lime); font-weight: 700; font-size: 0.75rem; }
+    .p-top h2 { margin: 4px 0 0; font-size: 1.2rem; }
+    .p-scroll { padding: 14px 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+
+    .masters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .m-card { background: var(--zinc); border: 1.5px solid transparent; border-radius: 13px; padding: 10px 6px; text-align: center; cursor: pointer; }
+    .m-card.active { border-color: var(--lime); background: rgba(163,230,53,0.1); }
+    .m-ava { width: 40px; height: 40px; border-radius: 50%; background: var(--zinc-2); margin: 0 auto 6px; display: grid; place-items: center; font-weight: 800; color: var(--lime); }
+    .m-card strong { display: block; font-size: 0.8rem; }
+    .m-card small { font-size: 0.7rem; color: var(--muted); }
+
+    .srv-item { background: var(--zinc); border: 1.5px solid transparent; border-radius: 12px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .srv-item.active { border-color: var(--lime); }
+    .srv-item strong { font-size: 0.88rem; display: block; }
+    .srv-item small { color: var(--muted); font-size: 0.75rem; }
+    .srv-cost { font-weight: 800; color: var(--lime); font-size: 0.9rem; }
+
+    .times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .t-chip { background: var(--zinc); border: 1px solid rgba(255,255,255,0.08); color: #fff; padding: 8px 4px; border-radius: 9px; font-family: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .t-chip.active { background: var(--lime); color: #09090b; }
+
+    .p-bot { padding: 14px 16px; background: var(--zinc); border-top: 1px solid rgba(255,255,255,0.08); }
+    .go-btn { width: 100%; background: var(--lime); color: #09090b; border: none; padding: 13px; border-radius: 12px; font-family: inherit; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+    .done-banner { display: none; margin-top: 8px; text-align: center; font-size: 0.78rem; color: var(--lime); font-weight: 600; }
+    @media (max-width: 860px) { .stage { grid-template-columns: 1fr; justify-items: center; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Демо-проект витрины <strong>RayClay Studio</strong> (приложение записи в барбершоп / салон красоты)</span>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <a href="../../index.html#cases" class="back-link">← Назад в портфолио</a>
+      <a href="../../index.html#contact" class="order-link">Хочу такое приложение</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="pitch">
+      <span class="tag">Собственное приложение записи • Без ежемесячных комиссий</span>
+      <h1>BARBER CLUB — запись к любимому мастеру в 3 касания 24/7</h1>
+      <p>Клиенты записываются поздно вечером без звонка администратору, получают авто-напоминание за 3 часа до стрижки и приходят вовремя.</p>
+      <ul>
+        <li>Собственная брендированная запись без абонентской платы внешним агрегаторам.</li>
+        <li>Выбор мастера, комплекса услуг и свободного окна в реальном времени.</li>
+        <li>Автоматический возврат клиентов, которые не были больше 30 дней.</li>
+      </ul>
+    </div>
+
+    <div class="phone">
+      <div class="p-top">
+        <small>💈 BARBER CLUB • Комендантский пр., 31</small>
+        <h2>Онлайн-запись</h2>
+      </div>
+
+      <div class="p-scroll">
+        <span class="lbl">1. Мастер</span>
+        <div class="masters" id="masterPick">
+          <div class="m-card active" data-m="Тимур"><div class="m-ava">Т</div><strong>Тимур</strong><small>Топ • ★ 5.0</small></div>
+          <div class="m-card" data-m="Денис"><div class="m-ava">Д</div><strong>Денис</strong><small>Старший • ★ 4.9</small></div>
+          <div class="m-card" data-m="Марк"><div class="m-ava">М</div><strong>Марк</strong><small>Барбер • ★ 4.9</small></div>
+        </div>
+
+        <span class="lbl">2. Услуги (можно несколько)</span>
+        <div class="srv-item active" data-price="1800">
+          <div><strong>Мужская стрижка</strong><small>45 минут • мытьё и укладка</small></div>
+          <span class="srv-cost">1 800 ₽</span>
+        </div>
+        <div class="srv-item" data-price="1100">
+          <div><strong>Моделирование бороды</strong><small>30 минут • распаривание</small></div>
+          <span class="srv-cost">1 100 ₽</span>
+        </div>
+
+        <span class="lbl">3. Свободное время на сегодня</span>
+        <div class="times" id="timePick">
+          <button class="t-chip">15:00</button>
+          <button class="t-chip active">17:00</button>
+          <button class="t-chip">18:30</button>
+          <button class="t-chip">20:00</button>
+        </div>
+      </div>
+
+      <div class="p-bot">
+        <button class="go-btn" id="barberBook">Записаться • <span id="barberPrice">1 800</span> ₽</button>
+        <div class="done-banner" id="barberDone"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.self !== window.top) document.querySelector('.demo-bar').style.display = 'none';
+    document.querySelectorAll('#masterPick .m-card').forEach((c) => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('#masterPick .m-card').forEach((x) => x.classList.toggle('active', x === c));
+      });
+    });
+    document.querySelectorAll('#timePick .t-chip').forEach((t) => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('#timePick .t-chip').forEach((x) => x.classList.toggle('active', x === t));
+      });
+    });
+    function calcBarber() {
+      let total = 0;
+      document.querySelectorAll('.srv-item.active').forEach((el) => { total += Number(el.dataset.price); });
+      document.getElementById('barberPrice').textContent = (total || 1800).toLocaleString('ru-RU');
+    }
+    document.querySelectorAll('.srv-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+        calcBarber();
+      });
+    });
+    document.getElementById('barberBook').addEventListener('click', () => {
+      const m = document.querySelector('#masterPick .m-card.active').dataset.m;
+      const t = document.querySelector('#timePick .t-chip.active').textContent;
+      const b = document.getElementById('barberDone');
+      b.style.display = 'block';
+      b.textContent = `✓ Записали к мастеру ${m} на ${t}! Напоминание придёт в телефон.`;
+    });
+  </script>
+</body>
+</html>

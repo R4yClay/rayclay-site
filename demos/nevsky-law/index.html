@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Невский Стандарт — Бухгалтерское и юридическое сопровождение бизнеса в СПб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0e1b2e;
+      --navy-2: #162842;
+      --gold: #c29b61;
+      --bg: #f7f6f2;
+      --white: #ffffff;
+      --text: #151d28;
+      --muted: #5a6575;
+      --border: #dfe3ea;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Onest', sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    .demo-bar { background: #08101c; color: #e2e8f0; font-size: 0.82rem; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .demo-bar .back-link { color: #34d399; font-weight: 700; }
+    .demo-bar .order-link { background: #10b981; color: #04150e; padding: 5px 12px; border-radius: 999px; font-weight: 700; }
+    .container { width: min(1160px, calc(100% - 36px)); margin: 0 auto; }
+    header { background: var(--navy); color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .nav { height: 72px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: 'Lora', serif; font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 34px; height: 34px; border: 1.5px solid var(--gold); color: var(--gold); display: grid; place-items: center; border-radius: 6px; font-size: 0.95rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 8px; font-family: inherit; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; }
+    .btn-gold { background: var(--gold); color: #120d05; }
+    .btn-navy { background: var(--navy); color: #fff; }
+
+    .hero { background: var(--navy); color: #fff; padding: 56px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 38px; align-items: center; }
+    .sub { color: var(--gold); font-weight: 600; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; display: block; }
+    h1 { font-family: 'Lora', serif; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.16; margin: 0 0 18px; }
+    .hero p { color: #b8c4d6; margin: 0 0 26px; font-size: 1.02rem; }
+    .insure-box { display: flex; gap: 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.85rem; color: #cbd5e1; }
+    .insure-box strong { display: block; font-size: 1.3rem; color: var(--gold); }
+
+    .buh-calc { background: var(--white); color: var(--text); border-radius: 16px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .buh-calc h3 { font-family: 'Lora', serif; margin: 0 0 14px; font-size: 1.35rem; }
+    .lbl { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 12px 0 6px; }
+    .tax-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .tbtn { background: var(--bg); border: 1px solid var(--border); padding: 9px 8px; border-radius: 7px; font-family: inherit; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .tbtn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    input[type="range"] { width: 100%; accent-color: var(--navy); }
+    .tariff-out { background: var(--bg); border-left: 4px solid var(--gold); padding: 14px; border-radius: 6px; margin: 16px 0; }
+    .tariff-out strong { font-size: 1.7rem; color: var(--navy); display: block; }
+
+    .cases-sec { padding: 56px 0 68px; }
+    .cases-sec h2 { font-family: 'Lora', serif; font-size: 2rem; margin: 0 0 24px; }
+    .law-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .law-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .case-num { font-size: 0.76rem; font-weight: 700; color: var(--gold); text-transform: uppercase; }
+    .law-card h3 { font-family: 'Lora', serif; font-size: 1.15rem; margin: 8px 0 10px; }
+    .law-card p { font-size: 0.88rem; color: var(--muted); margin: 0 0 14px; }
+    .won { font-weight: 700; color: #15803d; font-size: 0.9rem; }
+    footer { padding: 24px 0; text-align: center; font-size: 0.83rem; color: var(--muted); border-top: 1px solid var(--border); background: var(--white); }
+    @media (max-width: 900px) { .hero-grid, .law-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Демо-проект витрины <strong>RayClay Studio</strong> (сайт юридической и бухгалтерской фирмы)</span>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <a href="../../index.html#cases" class="back-link">← Назад в портфолио</a>
+      <a href="../../index.html#contact" class="order-link">Хочу такой сайт</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-mark">§</span> НЕВСКИЙ СТАНДАРТ</a>
+      <span style="font-size:0.86rem;color:#cbd5e1;">Петроградская наб., 18 • Арбитраж и учёт</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="sub">Бухгалтерия, налоги и арбитражные споры в СПб</span>
+        <h1>Защищаем деньги и отчётность бизнеса с финансовой ответственностью в договоре</h1>
+        <p>Ведём бухгалтерию ООО и ИП вдвое дешевле штатного главбуха, сопровождаем налоговые проверки и взыскиваем дебиторскую задолженность в Арбитражном суде СПб и ЛО.</p>
+        <div class="insure-box">
+          <div><strong>15 млн ₽</strong>страховка ответственности перед ФНС</div>
+          <div><strong>94% дел</strong>выиграно в арбитраже за 2024–2026 гг.</div>
+        </div>
+      </div>
+
+      <div class="buh-calc">
+        <h3>Калькулятор бухгалтерии за 30 секунд</h3>
+        <span class="lbl">1. Система налогообложения</span>
+        <div class="tax-btns" id="taxBtns">
+          <button type="button" class="tbtn active" data-base="7500">ИП УСН 6%</button>
+          <button type="button" class="tbtn" data-base="14000">ООО УСН 15%</button>
+          <button type="button" class="tbtn" data-base="22000">ООО с НДС</button>
+        </div>
+
+        <span class="lbl">2. Сотрудников в штате: <span id="empVal">4</span> чел.</span>
+        <input type="range" id="empRange" min="0" max="30" value="4" />
+
+        <div class="tariff-out">
+          <small style="color:var(--muted);">Ежемесячный тариф (включая кадры и 1С в облаке):</small>
+          <strong id="buhSum">10 300 ₽ / мес</strong>
+        </div>
+        <button type="button" class="btn btn-gold" style="width:100%;" onclick="this.textContent='✓ Бесплатный экспресс-аудит вашей базы 1С запрошен'">Запросить бесплатный аудит 1С</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cases-sec">
+    <div class="container">
+      <h2>Недавняя практика бюро</h2>
+      <div class="law-grid">
+        <article class="law-card">
+          <span class="case-num">Дело А56 • Строительный подряд</span>
+          <h3>Взыскание оплаты по неоплаченным КС-2</h3>
+          <p>Заказчик уклонялся от подписания итоговых актов. Доказали фактическую сдачу объекта и взыскали долг вместе с неустойкой.</p>
+          <div class="won">✓ Взыскано 4 820 000 ₽ на счёт клиента</div>
+        </article>
+        <article class="law-card">
+          <span class="case-num">ФНС №17 • Торговая компания</span>
+          <h3>Ответ на требование и снижение доначислений</h3>
+          <p>Подготовили правовую позицию и пакет первичных документов по 18 контрагентам при камеральной проверке НДС.</p>
+          <div class="won">✓ Претензии на 2,3 млн ₽ сняты до суда</div>
+        </article>
+        <article class="law-card">
+          <span class="case-num">Селлеры маркетплейсов • УСН</span>
+          <h3>Восстановление учёта торговли на WB и Ozon</h3>
+          <p>Настроили автоматическую загрузку отчётов комиссионера и законно уменьшили налоговую базу за прошлый год.</p>
+          <div class="won">✓ Экономия клиента 640 000 ₽ в год</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>Невский Стандарт — демо-макет сайта B2B-компании от <a href="../../index.html" style="color:var(--navy);font-weight:700;">RayClay Studio</a></footer>
+
+  <script>
+    if (window.self !== window.top) document.querySelector('.demo-bar').style.display = 'none';
+    const empRange = document.getElementById('empRange');
+    const empVal = document.getElementById('empVal');
+    const buhSum = document.getElementById('buhSum');
+    function calcBuh() {
+      const base = Number(document.querySelector('#taxBtns .tbtn.active').dataset.base);
+      const emp = Number(empRange.value);
+      empVal.textContent = emp;
+      buhSum.textContent = (base + emp * 700).toLocaleString('ru-RU') + ' ₽ / мес';
+    }
+    empRange.addEventListener('input', calcBuh);
+    document.querySelectorAll('#taxBtns .tbtn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#taxBtns .tbtn').forEach((b) => b.classList.toggle('active', b === btn));
+        calcBuh();
+      });
+    });
+  </script>
+</body>
+</html>
