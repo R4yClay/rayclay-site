@@ -423,6 +423,8 @@ img {
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--cyan);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pane-open-link:hover {
@@ -432,6 +434,7 @@ img {
 .hero-live-frame {
   display: block;
   width: 100%;
+  height: 270px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -439,7 +442,7 @@ img {
 
 .hero-viewport {
   width: 100%;
-  height: 270px !important;
+  height: 100% !important;
   aspect-ratio: unset !important;
 }
 

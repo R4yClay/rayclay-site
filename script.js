@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const iframe = vp.querySelector('iframe');
       if (iframe && vp.clientWidth > 0) {
         const scale = vp.clientWidth / 1200;
+        iframe.style.height = `${Math.max(788, Math.ceil(vp.clientHeight / scale))}px`;
         iframe.style.transform = `scale(${scale})`;
       }
     });
