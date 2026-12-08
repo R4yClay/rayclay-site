@@ -85,7 +85,7 @@
               Посмотреть набросок на своём проекте
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
-            <a href="#cases" class="btn btn-ghost btn-lg">Живые работы (3)</a>
+            <a href="#cases" class="btn btn-ghost btn-lg">Живые работы (6)</a>
           </div>
 
           <div class="hero-metrics">
@@ -205,14 +205,105 @@
     <section class="section" id="cases">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Наши работы</span>
-          <h2>Не картинки для витрины, а живые проекты</h2>
-          <p>Системы, которые мы сами спроектировали, нарисовали и написали в коде. Каждую можно пощёлкать прямо здесь на странице.</p>
+          <span class="eyebrow">Наши работы • 6 живых проектов</span>
+          <h2>Не картинки для витрины, а рабочие сайты и сервисы</h2>
+          <p>Проекты и отраслевые решения, которые мы сами спроектировали и собрали в коде. Каждый можно открыть, пощёлкать кнопки и примерить на свой бизнес.</p>
+
+          <div class="cases-filter" id="casesFilter" role="tablist" aria-label="Фильтр проектов">
+            <button type="button" class="cfilter-btn active" data-case-filter="all">Все работы (6)</button>
+            <button type="button" class="cfilter-btn" data-case-filter="sites">Сайты для бизнеса (3)</button>
+            <button type="button" class="cfilter-btn" data-case-filter="apps">Сервисы и приложения (2)</button>
+            <button type="button" class="cfilter-btn" data-case-filter="bots">Магазины в Telegram (1)</button>
+          </div>
+        </div>
+
+        <!-- ВИТРИНА ГОТОВЫХ САЙТОВ ПОД НИШИ (3 ОТКРЫВАЕМЫХ ПРОЕКТА) -->
+        <div class="vitrine-grid" id="vitrineGrid" data-case-group="sites">
+          <!-- ПРОЕКТ 1: NORDHAUS -->
+          <article class="vitrine-card">
+            <a href="demos/nordhaus/index.html" class="browser-frame" aria-label="Открыть демо-сайт строительной компании NordHaus">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">nordhaus-lo.ru</div>
+                <span class="browser-open">Открыть ↗</span>
+              </div>
+              <div class="browser-viewport">
+                <iframe src="demos/nordhaus/index.html" title="Демо сайта строительной компании NordHaus" loading="lazy" tabindex="-1"></iframe>
+                <div class="browser-hover-cta"><span>Открыть и пощёлкать живой сайт ↗</span></div>
+              </div>
+            </a>
+            <div class="vitrine-body">
+              <div class="case-meta">
+                <span class="badge badge-emerald">Сайт застройщика • ЛО</span>
+                <span class="badge badge-outline">Калькулятор сметы</span>
+              </div>
+              <h3>NordHaus — загородные дома и бани</h3>
+              <p>Тёплая скандинавская подача: каталог проектов с фильтром по этажности и интерактивный расчёт сметы по площади, комплектации и типу фундамента.</p>
+              <div class="vitrine-actions">
+                <a href="demos/nordhaus/index.html" class="btn btn-ghost btn-sm">Посмотреть сайт ↗</a>
+                <a href="#contact" class="btn btn-primary btn-sm" data-prefill="Понравился макет строительного сайта NordHaus — хотим похожий под свою нишу">Хотим такой</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ПРОЕКТ 2: БОКС 47 -->
+          <article class="vitrine-card">
+            <a href="demos/box47/index.html" class="browser-frame" aria-label="Открыть демо-сайт автосервиса Бокс 47">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">box47-service.ru</div>
+                <span class="browser-open">Открыть ↗</span>
+              </div>
+              <div class="browser-viewport">
+                <iframe src="demos/box47/index.html" title="Демо сайта автосервиса и детейлинга Бокс 47" loading="lazy" tabindex="-1"></iframe>
+                <div class="browser-hover-cta"><span>Открыть и пощёлкать живой сайт ↗</span></div>
+              </div>
+            </a>
+            <div class="vitrine-body">
+              <div class="case-meta">
+                <span class="badge badge-cyan">Автосервис и детейлинг</span>
+                <span class="badge badge-outline">Онлайн-запись в бокс</span>
+              </div>
+              <h3>БОКС 47 — ремонт авто и детейлинг</h3>
+              <p>Контрастный автомобильный стиль: быстрая запись на свободное время без звонка и автоматический пересчёт прайса под кузов (седан, кроссовер, внедорожник).</p>
+              <div class="vitrine-actions">
+                <a href="demos/box47/index.html" class="btn btn-ghost btn-sm">Посмотреть сайт ↗</a>
+                <a href="#contact" class="btn btn-primary btn-sm" data-prefill="Понравился макет автосервиса Бокс 47 с записью и ценами по кузову">Хотим такой</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ПРОЕКТ 3: СЕВЕРНАЯ УЛЫБКА -->
+          <article class="vitrine-card">
+            <a href="demos/dent/index.html" class="browser-frame" aria-label="Открыть демо-сайт клиники Северная Улыбка">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">sever-smile.spb.ru</div>
+                <span class="browser-open">Открыть ↗</span>
+              </div>
+              <div class="browser-viewport">
+                <iframe src="demos/dent/index.html" title="Демо сайта стоматологической клиники Северная Улыбка" loading="lazy" tabindex="-1"></iframe>
+                <div class="browser-hover-cta"><span>Открыть и пощёлкать живой сайт ↗</span></div>
+              </div>
+            </a>
+            <div class="vitrine-body">
+              <div class="case-meta">
+                <span class="badge badge-purple">Медицина и клиники</span>
+                <span class="badge badge-outline">Версия для слабовидящих</span>
+              </div>
+              <h3>Северная Улыбка — частная стоматология</h3>
+              <p>Чистый медицинский интерфейс: карточки врачей со свободными окошками приёма, понятный прайс по направлениям и готовый режим для слабовидящих по ГОСТ.</p>
+              <div class="vitrine-actions">
+                <a href="demos/dent/index.html" class="btn btn-ghost btn-sm">Посмотреть сайт ↗</a>
+                <a href="#contact" class="btn btn-primary btn-sm" data-prefill="Понравился макет сайта клиники Северная Улыбка с расписанием врачей">Хотим такой</a>
+              </div>
+            </div>
+          </article>
         </div>
 
         <div class="cases-stack">
           <!-- КЕЙС 1: PETCARE -->
-          <article class="case-card">
+          <article class="case-card" data-case-group="apps">
             <div class="case-info">
               <div class="case-meta">
                 <span class="badge badge-emerald">Сайт + Android + iOS</span>
@@ -249,7 +340,7 @@
           </article>
 
           <!-- КЕЙС 2: TELEGRAM SHOP BOT -->
-          <article class="case-card case-card-reverse">
+          <article class="case-card case-card-reverse" data-case-group="bots">
             <div class="case-info">
               <div class="case-meta">
                 <span class="badge badge-cyan">Telegram-магазин</span>
@@ -304,7 +395,7 @@
           </article>
 
           <!-- КЕЙС 3: ПРОВЕРКА ДОГОВОРОВ И ДОКУМЕНТОВ -->
-          <article class="case-card">
+          <article class="case-card" data-case-group="apps">
             <div class="case-info">
               <div class="case-meta">
                 <span class="badge badge-purple">Веб-сервис для документов</span>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NordHaus — Строительство каркасных домов и бань в СПб и Ленобласти</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-warm: #ede7db;
+      --forest: #1b3529;
+      --forest-light: #284d3c;
+      --terra: #c8643b;
+      --terra-hover: #b2532c;
+      --text: #1c221e;
+      --muted: #5d665f;
+      --border: rgba(27, 53, 41, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .demo-bar {
+      background: #0d1310;
+      color: #e2ece7;
+      font-size: 0.82rem;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-bar a.back-link { color: #34d399; font-weight: 700; }
+    .demo-bar a.order-link {
+      background: #10b981;
+      color: #04150e;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .container { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    header {
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--forest);
+    }
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--forest);
+      color: #f6f3ec;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--forest); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .btn-terra { background: var(--terra); color: #fff; }
+    .btn-terra:hover { background: var(--terra-hover); transform: translateY(-1px); }
+    .btn-forest { background: var(--forest); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--forest); color: var(--forest); }
+
+    .hero { padding: 52px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--surface-warm);
+      color: var(--forest);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+      line-height: 1.12;
+      color: var(--forest);
+      margin: 0 0 18px;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin: 0 0 26px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .stats strong { display: block; font-size: 1.45rem; color: var(--forest); }
+    .stats span { font-size: 0.82rem; color: var(--muted); }
+
+    .house-preview {
+      background: var(--forest);
+      border-radius: 24px;
+      padding: 26px;
+      color: #f6f3ec;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(27, 53, 41, 0.22);
+    }
+    .house-svg-wrap {
+      background: linear-gradient(180deg, #274a3a, #172e23);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .house-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .house-meta h3 { margin: 0 0 4px; font-size: 1.3rem; }
+    .house-meta small { color: #b9ccc2; }
+    .price-pill {
+      background: var(--terra);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .section { padding: 68px 0; }
+    .section-white { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+    .sec-head h2 { font-family: 'Playfair Display', serif; font-size: 2.1rem; color: var(--forest); margin: 0; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--forest); color: #fff; }
+
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .house-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .house-thumb {
+      height: 190px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .thumb-1 { background: linear-gradient(135deg, #274b3a, #3e6b56); }
+    .thumb-2 { background: linear-gradient(135deg, #4b3b2b, #7a5f45); }
+    .thumb-3 { background: linear-gradient(135deg, #233947, #3d5f73); }
+    .house-badge {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .house-dims { font-size: 1.5rem; font-weight: 800; }
+    .house-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
+    .house-body h3 { margin: 0; font-size: 1.2rem; color: var(--forest); }
+    .specs { display: flex; gap: 12px; font-size: 0.83rem; color: var(--muted); }
+    .house-price { font-size: 1.3rem; font-weight: 800; color: var(--forest); margin-top: auto; }
+
+    .calc-wrap {
+      background: var(--forest);
+      color: #f6f3ec;
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .calc-wrap h2 { font-family: 'Playfair Display', serif; margin: 0 0 8px; font-size: 2rem; }
+    .calc-row { margin-top: 20px; }
+    .calc-row label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; color: #d1e0d8; }
+    .seg-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .seg-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--terra); border-color: var(--terra); }
+    input[type="range"] { width: 100%; accent-color: var(--terra); }
+    .calc-result {
+      background: #f6f3ec;
+      color: var(--text);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .res-price { font-size: 2.2rem; font-weight: 800; color: var(--forest); margin: 6px 0 12px; }
+    .res-list { font-size: 0.86rem; color: var(--muted); margin: 0 0 18px; padding-left: 18px; }
+    .toast { margin-top: 12px; padding: 10px 12px; background: #dcfce7; color: #14532d; border-radius: 10px; font-size: 0.84rem; font-weight: 600; display: none; }
+
+    footer { padding: 32px 0; text-align: center; font-size: 0.85rem; color: var(--muted); }
+    @media (max-width: 900px) {
+      .hero-grid, .catalog-grid, .calc-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Демо-проект витрины <strong>RayClay Studio</strong> (пример сайта строительной компании)</span>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <a href="../../index.html#cases" class="back-link">← Назад в портфолио</a>
+      <a href="../../index.html#contact" class="order-link">Хочу такой сайт для своего бизнеса</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-icon">⌂</span> NordHaus ЛО</a>
+      <nav class="nav-links">
+        <a href="#catalog">Типовые проекты</a>
+        <a href="#smeta">Калькулятор сметы</a>
+      </nav>
+      <a href="#smeta" class="btn btn-terra">Рассчитать дом</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">Строим во Всеволожском, Выборгском и Приозерском районах</span>
+        <h1>Тёплые каркасные дома и бани для жизни за городом круглый год</h1>
+        <p>Сухая строганая доска камерной сушки, утепление 200 мм и фиксированная смета в договоре. Сдаём готовый дом за 45–60 дней с фотоотчётом каждого этапа.</p>
+        <div class="hero-btns">
+          <a href="#smeta" class="btn btn-terra">Посчитать смету онлайн</a>
+          <a href="#catalog" class="btn btn-outline">Смотреть проекты (6)</a>
+        </div>
+        <div class="stats">
+          <div><strong>140+ домов</strong><span>построено в Ленобласти с 2019 года</span></div>
+          <div><strong>5 лет</strong><span>официальной гарантии по договору</span></div>
+          <div><strong>Ипотека</strong><span>сельская и семейная, эскроу-счёт</span></div>
+        </div>
+      </div>
+
+      <div class="house-preview">
+        <div class="house-svg-wrap">
+          <svg viewBox="0 0 420 220" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="185" width="380" height="6" rx="3" fill="#3E6B56"/>
+            <polygon points="70,185 70,105 195,38 320,105 320,185" fill="#EDE7DB" stroke="#C8643B" stroke-width="4"/>
+            <polygon points="52,114 195,32 338,114" stroke="#F6F3EC" stroke-width="7" stroke-linecap="round"/>
+            <rect x="105" y="112" width="68" height="73" fill="#274A3A" stroke="#1B3529" stroke-width="3"/>
+            <line x1="139" y1="112" x2="139" y2="185" stroke="#EDE7DB" stroke-width="2"/>
+            <rect x="200" y="112" width="88" height="52" fill="#E8B97A" stroke="#1B3529" stroke-width="3"/>
+            <line x1="244" y1="112" x2="244" y2="164" stroke="#1B3529" stroke-width="2"/>
+            <polygon points="320,130 372,130 372,185 320,185" fill="#D8CFC0"/>
+            <line x1="358" y1="130" x2="358" y2="185" stroke="#1B3529" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="house-meta">
+          <div>
+            <h3>Проект «Выборг-118» с террасой</h3>
+            <small>118 м² • 3 спальни • кухня-гостиная со вторым светом</small>
+          </div>
+          <span class="price-pill">от 4,35 млн ₽</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="catalog">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Популярные проекты сезона</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Все проекты</button>
+          <button class="filter-btn" data-filter="1floor">Одноэтажные</button>
+          <button class="filter-btn" data-filter="mansard">С мансардой</button>
+          <button class="filter-btn" data-filter="bath">Бани</button>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="housesGrid">
+        <article class="house-card" data-cat="1floor">
+          <div class="house-thumb thumb-1">
+            <span class="house-badge">Хит продаж • 1 этаж</span>
+            <div class="house-dims">96 м² • 8×12 м</div>
+          </div>
+          <div class="house-body">
+            <h3>Сканди-96 «Приозерск»</h3>
+            <div class="specs"><span>🛏 3 спальни</span><span>🚿 2 санузла</span><span>🌲 Терраса 18 м²</span></div>
+            <div class="house-price">3 690 000 ₽</div>
+          </div>
+        </article>
+
+        <article class="house-card" data-cat="mansard">
+          <div class="house-thumb thumb-2">
+            <span class="house-badge">Барнхаус • 2 света</span>
+            <div class="house-dims">128 м² • 8,5×11 м</div>
+          </div>
+          <div class="house-body">
+            <h3>Барн-128 «Репино»</h3>
+            <div class="specs"><span>🛏 4 спальни</span><span>🔥 Сауна в доме</span><span>🪟 Панорама</span></div>
+            <div class="house-price">4 850 000 ₽</div>
+          </div>
+        </article>
+
+        <article class="house-card" data-cat="bath">
+          <div class="house-thumb thumb-3">
+            <span class="house-badge">Готова за 21 день</span>
+            <div class="house-dims">42 м² • 6×7 м</div>
+          </div>
+          <div class="house-body">
+            <h3>Баня-дом «Токсово»</h3>
+            <div class="specs"><span>🧖 Парная из кедра</span><span>🛋 Комната отдыха</span><span>🌲 Терраса</span></div>
+            <div class="house-price">1 490 000 ₽</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="smeta">
+    <div class="container">
+      <div class="calc-wrap">
+        <div>
+          <h2>Калькулятор сметы за 1 минуту</h2>
+          <p style="margin:0;color:#c2d4ca;">Выберите параметры строения — расчёт сразу покажет бюджет с материалами и работой бригады.</p>
+
+          <div class="calc-row">
+            <label>1. Площадь строения: <span id="areaVal">100</span> м²</label>
+            <input type="range" id="areaRange" min="36" max="200" step="4" value="100" />
+          </div>
+
+          <div class="calc-row">
+            <label>2. Комплектация</label>
+            <div class="seg-btns" id="kitGroup">
+              <button type="button" class="seg-btn" data-rate="31000">Тёплый контур</button>
+              <button type="button" class="seg-btn active" data-rate="39500">Под ключ с отделкой</button>
+              <button type="button" class="seg-btn" data-rate="46000">Премиум + инженерия</button>
+            </div>
+          </div>
+
+          <div class="calc-row">
+            <label>3. Фундамент на участке</label>
+            <div class="seg-btns" id="foundGroup">
+              <button type="button" class="seg-btn active" data-add="180000">Ж/Б сваи (+180 тыс.)</button>
+              <button type="button" class="seg-btn" data-add="480000">Монолитная плита (+480 тыс.)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <small style="color:var(--muted);font-weight:700;">Предварительная смета:</small>
+          <div class="res-price" id="smetaPrice">4 130 000 ₽</div>
+          <ul class="res-list">
+            <li>Доставка материалов до 80 км от КАД включена</li>
+            <li>Срок сборки на участке: <strong id="smetaDays">~48 дней</strong></li>
+            <li>Поэтапная оплата по 4 актам приёмки</li>
+          </ul>
+          <button type="button" class="btn btn-terra" style="width:100%;" id="getPdfBtn">Получить планировки и смету в PDF</button>
+          <div class="toast" id="smetaToast">✅ Демо-заявка сработала! В боевом сайте смета и контакт клиента мгновенно улетают менеджеру в Telegram или amoCRM.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">NordHaus ЛО — демонстрационный макет сайта строительной компании от <a href="../../index.html" style="color:var(--terra);font-weight:700;">RayClay Studio</a></div>
+  </footer>
+
+  <script>
+    if (window.self !== window.top) {
+      document.querySelector('.demo-bar').style.display = 'none';
+    }
+    // Фильтр проектов
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.house-card').forEach((card) => {
+          card.style.display = f === 'all' || card.dataset.cat === f ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Калькулятор сметы
+    const areaRange = document.getElementById('areaRange');
+    const areaVal = document.getElementById('areaVal');
+    const smetaPrice = document.getElementById('smetaPrice');
+    const smetaDays = document.getElementById('smetaDays');
+
+    function recalc() {
+      const area = Number(areaRange.value);
+      areaVal.textContent = area;
+      const rate = Number(document.querySelector('#kitGroup .seg-btn.active').dataset.rate);
+      const found = Number(document.querySelector('#foundGroup .seg-btn.active').dataset.add);
+      const total = area * rate + found;
+      smetaPrice.textContent = total.toLocaleString('ru-RU') + ' ₽';
+      smetaDays.textContent = '~' + Math.round(25 + area * 0.24) + ' дн.';
+    }
+
+    areaRange.addEventListener('input', recalc);
+    document.querySelectorAll('#kitGroup .seg-btn, #foundGroup .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        recalc();
+      });
+    });
+
+    document.getElementById('getPdfBtn').addEventListener('click', () => {
+      document.getElementById('smetaToast').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

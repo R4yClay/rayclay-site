@@ -281,6 +281,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // 7.1. Масштабирование живых превью демо-сайтов на витрине + фильтр работ
+  const viewports = document.querySelectorAll('.browser-viewport');
+  function scaleVitrinePreviews() {
+    viewports.forEach((vp) => {
+      const iframe = vp.querySelector('iframe');
+      if (iframe && vp.clientWidth > 0) {
+        const scale = vp.clientWidth / 1200;
+        iframe.style.transform = `scale(${scale})`;
+      }
+    });
+  }
+  scaleVitrinePreviews();
+  window.addEventListener('resize', scaleVitrinePreviews);
+
+  const caseFilterBtns = document.querySelectorAll('[data-case-filter]');
+  const vitrineGrid = document.getElementById('vitrineGrid');
+  const caseCards = document.querySelectorAll('.cases-stack .case-card');
+
+  caseFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      caseFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      const filter = btn.getAttribute('data-case-filter');
+
+      if (vitrineGrid) {
+        vitrineGrid.hidden = !(filter === 'all' || filter === 'sites');
+      }
+      caseCards.forEach((card) => {
+        const group = card.getAttribute('data-case-group');
+        card.hidden = !(filter === 'all' || filter === group);
+      });
+      scaleVitrinePreviews();
+    });
+  });
+
   // 8. Форма заявки
   const leadForm = document.getElementById('leadForm');
   const formStatus = document.getElementById('formStatus');

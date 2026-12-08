@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Северная Улыбка — Стоматология и семейная клиника в Санкт-Петербурге</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f8fc;
+      --white: #ffffff;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --mint: #0d9488;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe7f0;
+    }
+    body.a11y-mode {
+      font-size: 19px;
+      --bg: #ffffff;
+      --text: #000000;
+      --muted: #111111;
+      --blue: #003366;
+      --border: #000000;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Onest', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .demo-bar {
+      background: #0b1522;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-bar a.back-link { color: #34d399; font-weight: 700; }
+    .demo-bar a.order-link {
+      background: #10b981;
+      color: #04150e;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .container { width: min(1160px, calc(100% - 36px)); margin: 0 auto; }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      min-height: 74px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--blue-dark);
+    }
+    .logo-cross {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--blue), var(--mint));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-a11y { background: #f1f5f9; border-color: var(--border); color: var(--text); }
+
+    .hero { padding: 52px 0; }
+    .hero-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 18px 44px rgba(2, 132, 199, 0.07);
+    }
+    .lic-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--blue-dark);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(1.95rem, 3.4vw, 2.85rem); line-height: 1.15; margin: 0 0 16px; }
+    .hero p { color: var(--muted); margin: 0 0 24px; font-size: 1.03rem; }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+    .trust-card { background: var(--bg); padding: 14px; border-radius: 14px; }
+    .trust-card strong { display: block; font-size: 1.2rem; color: var(--blue-dark); }
+    .trust-card span { font-size: 0.8rem; color: var(--muted); }
+
+    .promo-panel {
+      background: linear-gradient(145deg, #0284c7, #0d9488);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .promo-panel h3 { margin: 0 0 10px; font-size: 1.35rem; }
+    .promo-panel p { color: #e0f2fe; margin: 0 0 18px; font-size: 0.92rem; }
+    .promo-price { font-size: 2rem; font-weight: 800; margin-bottom: 18px; }
+    .promo-price s { font-size: 1.05rem; opacity: 0.7; font-weight: 500; margin-left: 8px; }
+
+    .section { padding: 40px 0 64px; }
+    .section h2 { font-size: 1.9rem; margin: 0 0 22px; }
+    .doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .doc-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .doc-head { display: flex; align-items: center; gap: 14px; }
+    .doc-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: var(--blue-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .doc-head h3 { margin: 0; font-size: 1.08rem; }
+    .doc-head small { color: var(--muted); display: block; }
+    .slots-title { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .slots-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .doc-slot {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--blue-dark);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .doc-slot:hover { background: var(--blue); color: #fff; }
+
+    /* Прайс-табы */
+    .price-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .ptab {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ptab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .price-table {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row strong { color: var(--blue-dark); font-size: 1.08rem; white-space: nowrap; }
+
+    .booking-notice {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      max-width: 380px;
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 18px;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 50;
+      font-size: 0.88rem;
+    }
+    footer { padding: 28px 0; text-align: center; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); background: var(--white); }
+    @media (max-width: 900px) {
+      .hero-box, .doctors-grid, .trust-row { grid-template-columns: 1fr; }
+      .hero-box { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span>Демо-проект витрины <strong>RayClay Studio</strong> (пример сайта клиники / стоматологии)</span>
+    <div style="display:flex;gap:14px;align-items:center;">
+      <a href="../../index.html#cases" class="back-link">← Назад в портфолио</a>
+      <a href="../../index.html#contact" class="order-link">Заказать сайт для клиники</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-cross">+</span> Северная Улыбка • СПб</a>
+      <div class="nav-right">
+        <button type="button" class="btn btn-a11y" id="a11yBtn">👁 Версия для слабовидящих</button>
+        <a href="#doctors" class="btn btn-blue">Запись к врачу</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-box">
+        <div>
+          <span class="lic-pill">Медицинская лицензия Л041-01148-78 • м. Проспект Просвещения</span>
+          <h1>Бережная стоматология с понятным планом лечения до начала приёма</h1>
+          <p>Лечим под микроскопом без боли, фиксируем полную стоимость в плане лечения и помогаем оформить налоговый вычет 13% прямо на ресепшене.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#doctors" class="btn btn-blue">Выбрать врача и время</a>
+            <a href="#pricelist" class="btn btn-a11y">Прозрачный прайс-лист</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-card"><strong>3D-КТ снимок</strong><span>на первом приёме на месте</span></div>
+            <div class="trust-card"><strong>Рассрочка 0%</strong><span>без переплат от клиники</span></div>
+            <div class="trust-card"><strong>Гарантия 3 года</strong><span>на пломбы и коронки</span></div>
+          </div>
+        </div>
+
+        <div class="promo-panel">
+          <h3>Первичный чекап + КТ обеих челюстей</h3>
+          <p>Осмотр стоматолога-терапевта, 3D-снимок и подробный фотопротокол с двумя вариантами плана лечения.</p>
+          <div class="promo-price">2 400 ₽ <s>5 200 ₽</s></div>
+          <a href="#doctors" class="btn" style="background:#fff;color:#0369a1;width:100%;">Выбрать удобное окошко</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="doctors">
+    <div class="container">
+      <h2>Ближайшие окошки для онлайн-записи</h2>
+      <div class="doctors-grid">
+        <article class="doc-card">
+          <div class="doc-head">
+            <div class="doc-avatar">ЕС</div>
+            <div>
+              <h3>Соколова Елена Игоревна</h3>
+              <small>Стоматолог-терапевт, микроскопист • стаж 11 лет</small>
+            </div>
+          </div>
+          <div class="slots-title">Свободное время на завтра:</div>
+          <div class="slots-wrap">
+            <button class="doc-slot" data-doc="Соколова Е. И." data-time="Завтра, 10:30">10:30</button>
+            <button class="doc-slot" data-doc="Соколова Е. И." data-time="Завтра, 14:00">14:00</button>
+            <button class="doc-slot" data-doc="Соколова Е. И." data-time="Завтра, 18:30">18:30</button>
+          </div>
+        </article>
+
+        <article class="doc-card">
+          <div class="doc-head">
+            <div class="doc-avatar">АК</div>
+            <div>
+              <h3>Крылов Артём Викторович</h3>
+              <small>Хирург-имплантолог, ортопед • стаж 14 лет</small>
+            </div>
+          </div>
+          <div class="slots-title">Свободное время на четверг:</div>
+          <div class="slots-wrap">
+            <button class="doc-slot" data-doc="Крылов А. В." data-time="Четверг, 12:00">12:00</button>
+            <button class="doc-slot" data-doc="Крылов А. В." data-time="Четверг, 16:30">16:30</button>
+          </div>
+        </article>
+
+        <article class="doc-card">
+          <div class="doc-head">
+            <div class="doc-avatar">МВ</div>
+            <div>
+              <h3>Волкова Мария Андреевна</h3>
+              <small>Детский стоматолог и ортодонт • стаж 8 лет</small>
+            </div>
+          </div>
+          <div class="slots-title">Свободное время на пятницу:</div>
+          <div class="slots-wrap">
+            <button class="doc-slot" data-doc="Волкова М. А." data-time="Пятница, 11:00">11:00</button>
+            <button class="doc-slot" data-doc="Волкова М. А." data-time="Пятница, 15:30">15:30</button>
+            <button class="doc-slot" data-doc="Волкова М. А." data-time="Пятница, 17:00">17:00</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricelist">
+    <div class="container">
+      <h2>Стоимость услуг «всё включено»</h2>
+      <div class="price-tabs">
+        <button class="ptab active" data-pcat="therapy">Лечение и гигиена</button>
+        <button class="ptab" data-pcat="implant">Имплантация и коронки</button>
+        <button class="ptab" data-pcat="kids">Детский приём</button>
+      </div>
+      <div class="price-table" id="priceRows"></div>
+    </div>
+  </section>
+
+  <div class="booking-notice" id="bookingNotice"></div>
+
+  <footer>
+    <div class="container">Клиника «Северная Улыбка» — демонстрационный макет медицинского сайта от <a href="../../index.html" style="color:var(--blue);font-weight:700;">RayClay Studio</a></div>
+  </footer>
+
+  <script>
+    if (window.self !== window.top) {
+      document.querySelector('.demo-bar').style.display = 'none';
+    }
+    // Версия для слабовидящих (требование для медсайтов РФ)
+    document.getElementById('a11yBtn').addEventListener('click', (e) => {
+      document.body.classList.toggle('a11y-mode');
+      e.currentTarget.textContent = document.body.classList.contains('a11y-mode')
+        ? '👁 Обычная версия сайта'
+        : '👁 Версия для слабовидящих';
+    });
+
+    // Запись по клику на слот врача
+    const notice = document.getElementById('bookingNotice');
+    document.querySelectorAll('.doc-slot').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        notice.style.display = 'block';
+        notice.innerHTML = `✅ <strong>Выбрано окно: ${btn.dataset.doc} (${btn.dataset.time})</strong><br><span style="opacity:.82">В реальном проекте открывается подтверждение по SMS/Telegram и слот бронируется в МИС клиники.</span>`;
+        setTimeout(() => { notice.style.display = 'none'; }, 5500);
+      });
+    });
+
+    // Прайс-лист
+    const PRICES = {
+      therapy: [
+        ['Профессиональная гигиена AirFlow + ультразвук + фторирование', '4 900 ₽'],
+        ['Лечение кариеса с установкой световой пломбы (с анестезией)', '6 400 ₽'],
+        ['Лечение пульпита под дентальным микроскопом', 'от 12 500 ₽']
+      ],
+      implant: [
+        ['Установка импланта Osstem (Южная Корея) под ключ с операцией', '32 000 ₽'],
+        ['Циркониевая коронка на зуб или имплант', '26 500 ₽'],
+        ['3D-компьютерная томография обеих челюстей', '2 400 ₽']
+      ],
+      kids: [
+        ['Адаптационный приём ребёнка + бережная чистка молочных зубов', '3 200 ₽'],
+        ['Герметизация фиссур постоянного зуба', '2 500 ₽'],
+        ['Лечение кариеса молочного зуба за 1 визит', '4 800 ₽']
+      ]
+    };
+
+    const priceRows = document.getElementById('priceRows');
+    function renderPrice(key) {
+      priceRows.innerHTML = PRICES[key]
+        .map(([name, cost]) => `<div class="price-row"><span>${name}</span><strong>${cost}</strong></div>`)
+        .join('');
+    }
+    document.querySelectorAll('.ptab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.ptab').forEach((t) => t.classList.toggle('active', t === tab));
+        renderPrice(tab.dataset.pcat);
+      });
+    });
+    renderPrice('therapy');
+  </script>
+</body>
+</html>
