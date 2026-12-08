@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RayClay Studio — Сайты, мобильные приложения и Telegram-боты в СПб и ЛО</title>
+  <meta name="description" content="RayClay Studio: команда из двух разработчиков и проектного менеджера в Санкт-Петербурге. Создаём сайты, Telegram-магазины, веб-сервисы и мобильные приложения для бизнеса. Бесплатный черновой прототип за 24 часа." />
+  <link rel="canonical" href="https://rayclay.ru/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rayclay.ru/" />
+  <meta property="og:site_name" content="RayClay Studio" />
+  <meta property="og:title" content="RayClay Studio — Сайты, приложения и Telegram-боты в СПб и ЛО" />
+  <meta property="og:description" content="Два разработчика и проектный менеджер из Петербурга. Бесплатно покажем живой набросок вашего проекта за 24 часа до любых оплат." />
+  <meta property="og:image" content="https://rayclay.ru/assets/petcare/home-desktop.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Фоновые акценты -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Навигация -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span class="brand-text">
+          <strong id="js-brand-name">RayClay Studio</strong>
+          <small>Студия разработки • СПб и ЛО</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#cases">Наши работы</a>
+        <a href="#services">Что делаем</a>
+        <a href="#calculator">Посчитать бюджет</a>
+        <a href="#process">Как строим работу</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Обсудить задачу</a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#cases">Наши работы</a>
+      <a href="#services">Что делаем и цены</a>
+      <a href="#calculator">Посчитать бюджет</a>
+      <a href="#process">Как строим работу</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact" class="btn btn-primary">Обсудить задачу</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="pill pill-live"><span class="live-dot"></span> Санкт-Петербург, Ленобласть и вся РФ</span>
+            <span class="pill pill-mono">2 разработчика + менеджер</span>
+          </div>
+
+          <h1>
+            Делаем сайты, приложения и&nbsp;ботов, которые <span class="text-gradient">удобны вашим клиентам</span>
+          </h1>
+
+          <p class="hero-lead">
+            Мы — <strong>RayClay Studio</strong>, небольшая команда из Петербурга: два разработчика и проектный менеджер. Не тянем резину месяцами: <strong>за сутки бесплатно соберём живой набросок вашего проекта</strong>, чтобы вы посмотрели нас в деле до любых оплат.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn btn-primary btn-lg">
+              Посмотреть набросок на своём проекте
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#cases" class="btn btn-ghost btn-lg">Живые работы (3)</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>3 человека в штате</strong>
+              <span>два инженера в коде и менеджер на связи</span>
+            </div>
+            <div class="metric-item">
+              <strong>Сутки до макета</strong>
+              <span>сначала показываем идею вживую, потом договор</span>
+            </div>
+            <div class="metric-item">
+              <strong>от 4–5 дней</strong>
+              <span>до рабочего запуска благодаря своим наработкам</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Интерактивная витрина в первом экране -->
+        <div class="hero-showcase">
+          <div class="showcase-card">
+            <div class="showcase-tabs" role="tablist" aria-label="Примеры разработок">
+              <button class="showcase-tab active" data-hero-tab="app" role="tab" aria-selected="true">📱 Сервис и мобилка</button>
+              <button class="showcase-tab" data-hero-tab="bot" role="tab" aria-selected="false">🛍️ Магазин в TG</button>
+              <button class="showcase-tab" data-hero-tab="docs" role="tab" aria-selected="false">📄 Разбор договоров</button>
+            </div>
+
+            <!-- Панель 1: PetCare -->
+            <div class="showcase-pane active" id="hero-pane-app">
+              <div class="pane-header">
+                <span class="pane-tag">Проект: PetCare (Android / iOS / Web)</span>
+                <span class="pane-stat">62 автотеста • Push 24/7</span>
+              </div>
+              <div class="hero-img-frame">
+                <img src="assets/petcare/home-desktop.png" alt="Интерфейс веб-сервиса и приложения PetCare" />
+              </div>
+              <p class="pane-caption">
+                Личный кабинет, календарь процедур и push-уведомления на телефон — готовая база для клиник, салонов и сферы услуг.
+              </p>
+            </div>
+
+            <!-- Панель 2: Shop Bot -->
+            <div class="showcase-pane" id="hero-pane-bot">
+              <div class="pane-header">
+                <span class="pane-tag">Проект: витрина розничного магазина</span>
+                <span class="pane-stat">Бронь за 30 сек</span>
+              </div>
+              <div class="mini-tg-preview">
+                <div class="mini-tg-top">
+                  <div class="mini-tg-avatar">🛍️</div>
+                  <div>
+                    <strong>Магазин в Telegram</strong>
+                    <small>каталог • приём заказов 24/7</small>
+                  </div>
+                </div>
+                <div class="mini-tg-msg">
+                  👋 Здравствуйте! Посмотрите наличие на точке у м. Девяткино / пр. Просвещения и отложите товар в пару нажатий:
+                </div>
+                <div class="mini-tg-grid">
+                  <span>🔥 Ходовые позиции</span>
+                  <span>📦 Весь каталог</span>
+                  <span>🎁 Карта клиента</span>
+                  <span>📍 Забронировать</span>
+                </div>
+                <div class="mini-tg-order">
+                  ✅ <strong>Заказ #418:</strong> 2 позиции • 3 490 ₽ → карточка брони сразу у продавца на кассе.
+                </div>
+              </div>
+              <p class="pane-caption">
+                Покупатели смотрят остатки и бронируют прямо в мессенджере, а магазин не теряет свою базу клиентов.
+              </p>
+            </div>
+
+            <!-- Панель 3: Проверка договоров -->
+            <div class="showcase-pane" id="hero-pane-docs">
+              <div class="pane-header">
+                <span class="pane-tag">Проект: сервис вычитки договоров</span>
+                <span class="pane-stat">Точные цитаты по пунктам</span>
+              </div>
+              <div class="mini-ai-preview">
+                <div class="ai-doc-line">
+                  <span class="risk-badge risk-high">Опасное условие • п. 6.4</span>
+                  <p class="ai-quote">«Арендодатель вправе в одностороннем порядке изменить ставку с уведомлением за 5 календарных дней...»</p>
+                </div>
+                <div class="ai-explain">
+                  <strong>Что это значит на деле:</strong> Аренду могут поднять в любой месяц почти без предупреждения, а штраф за съезд останется на вас.
+                </div>
+                <div class="ai-question">
+                  💬 <strong>Что предложить взамен:</strong> «Давайте зафиксируем ставку на 11 месяцев и ограничим пересмотр цены не выше 10% в год».
+                </div>
+              </div>
+              <p class="pane-caption">
+                Быстрая первичная проверка договоров аренды, поставки и подряда по чек-листу — за пару минут вместо вечера за бумагами.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОМУ ПОМОГАЕМ В СПБ И ЛО -->
+    <section class="niches-strip">
+      <div class="container">
+        <p class="strip-title">С каким бизнесом чаще всего работаем в Петербурге, Ленобласти и регионах:</p>
+        <div class="niches-pills">
+          <span>🏥 Клиники, ветклиники и салоны</span>
+          <span>🛍️ Розничные магазины и доставка</span>
+          <span>🏗️ Стройка, ремонт и загородные дома</span>
+          <span>🏢 Риелторы, юристы и бухгалтерия</span>
+          <span>🔧 Автосервисы и детейлинг</span>
+          <span>📦 Оптовики и локальные производства</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- РЕАЛЬНЫЕ КЕЙСЫ -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Наши работы</span>
+          <h2>Не картинки для витрины, а живые проекты</h2>
+          <p>Системы, которые мы сами спроектировали, нарисовали и написали в коде. Каждую можно пощёлкать прямо здесь на странице.</p>
+        </div>
+
+        <div class="cases-stack">
+          <!-- КЕЙС 1: PETCARE -->
+          <article class="case-card">
+            <div class="case-info">
+              <div class="case-meta">
+                <span class="badge badge-emerald">Сайт + Android + iOS</span>
+                <span class="badge badge-outline">Дизайн и разработка</span>
+              </div>
+              <h3>PetCare — личный кабинет, календарь ухода и мобильное приложение</h3>
+              <p class="case-problem">
+                <strong>Откуда выросла задача:</strong> владельцы животных забывают вовремя дать лекарство или записаться на прививку, а клиникам накладно тратиться на SMS-рассылки и держать человека на обзвоне.
+              </p>
+              <ul class="case-features">
+                <li>Общий удобный интерфейс на компьютере, в приложении для Android (готовый APK), на iPhone и связка с обычным календарём телефона.</li>
+                <li>Сервер сам следит за расписанием и вовремя присылает push-напоминания на все устройства владельца с учётом тихих часов.</li>
+                <li>Внутри взрослая начинка: Python (FastAPI), PostgreSQL, React + TypeScript и <strong>62 автоматических теста</strong>, чтобы ничего не ломалось при обновлениях.</li>
+              </ul>
+              <div class="case-for-business">
+                <strong>Где пригодится вам:</strong> на этой базе мы за 2–3 недели разворачиваем личный кабинет и приложение с записью для ветклиники, медцентра, салона, автосервиса или детской школы.
+              </div>
+              <div class="case-actions">
+                <a href="#contact" class="btn btn-primary" data-prefill="Интересует личный кабинет / мобильное приложение по примеру PetCare">Хотим похожий сервис</a>
+              </div>
+            </div>
+
+            <div class="case-visual">
+              <div class="device-switcher" role="tablist" aria-label="Экраны PetCare">
+                <button class="dev-btn active" data-pet-img="assets/petcare/home-desktop.png" data-pet-mode="desktop">💻 На компьютере</button>
+                <button class="dev-btn" data-pet-img="assets/petcare/care-plan.png" data-pet-mode="desktop">📋 Карта и план</button>
+                <button class="dev-btn" data-pet-img="assets/petcare/home-phone.png" data-pet-mode="phone">📱 На телефоне</button>
+                <button class="dev-btn" data-pet-img="assets/petcare/reminders-phone.png" data-pet-mode="phone">🔔 Напоминания</button>
+              </div>
+              <div class="petcare-stage" id="petcareStage">
+                <img id="petcareImg" src="assets/petcare/home-desktop.png" alt="Скриншот проекта PetCare" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <!-- КЕЙС 2: TELEGRAM SHOP BOT -->
+          <article class="case-card case-card-reverse">
+            <div class="case-info">
+              <div class="case-meta">
+                <span class="badge badge-cyan">Telegram-магазин</span>
+                <span class="badge badge-outline">Розница и повторные заказы</span>
+              </div>
+              <h3>Витрина и быстрая бронь товаров в Telegram для розничного магазина</h3>
+              <p class="case-problem">
+                <strong>Откуда выросла задача:</strong> офлайн-точке был нужен простой способ показывать постоянным покупателям актуальное наличие, принимать предзаказы и сообщать о привозах без риска блокировки соцсетей.
+              </p>
+              <ul class="case-features">
+                <li>Понятное кнопочное меню без лишних переходов: категории, карточки с ценами и оформление брони за полминуты.</li>
+                <li>Заказ сразу прилетает продавцу на точку с контактом клиента — покупатель заходит за уже отложенным товаром без очереди.</li>
+                <li>Своя живая база покупателей: новости об акциях и свежих поставках доходят напрямую в телефон без платных SMS.</li>
+              </ul>
+              <div class="case-for-business">
+                <strong>Кому отлично ложится:</strong> магазинам у дома и в крупных ЖК (Мурино, Кудрово, Всеволожск, спальные районы СПб), цветочным, пекарням, доставке еды, автозапчастям и шоурумам.
+              </div>
+              <div class="case-actions">
+                <a href="#contact" class="btn btn-primary" data-prefill="Нужен Telegram-магазин или бот для приёма заказов">Обсудить такого бота</a>
+                <a href="https://t.me/VapeRoomShop_Bot" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="liveBotLink">Посмотреть живого бота ↗</a>
+              </div>
+            </div>
+
+            <!-- Интерактивный симулятор бота прямо на сайте -->
+            <div class="case-visual">
+              <div class="tg-sim">
+                <div class="tg-sim-header">
+                  <div class="tg-sim-dot"></div>
+                  <div>
+                    <strong>Мини-демо витрины</strong>
+                    <span>попробуйте набрать корзину прямо тут</span>
+                  </div>
+                  <span class="tg-cart-pill" id="simCartCount">Корзина: 0 ₽</span>
+                </div>
+
+                <div class="tg-sim-cats">
+                  <button class="sim-cat active" data-sim-cat="hits">🔥 Хиты</button>
+                  <button class="sim-cat" data-sim-cat="new">✨ Новинки</button>
+                  <button class="sim-cat" data-sim-cat="sets">🎁 Наборы</button>
+                </div>
+
+                <div class="tg-sim-items" id="simItemsList">
+                  <!-- Заполняется из script.js -->
+                </div>
+
+                <div class="tg-sim-footer">
+                  <button class="btn btn-primary btn-sm btn-block" id="simOrderBtn">Оформить тестовую бронь в 1 клик</button>
+                  <div class="tg-sim-toast" id="simToast" hidden></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- КЕЙС 3: ПРОВЕРКА ДОГОВОРОВ И ДОКУМЕНТОВ -->
+          <article class="case-card">
+            <div class="case-info">
+              <div class="case-meta">
+                <span class="badge badge-purple">Веб-сервис для документов</span>
+                <span class="badge badge-outline">Анализ и отчёты</span>
+              </div>
+              <h3>Помощник по вычитке договоров: находит скрытые штрафы и забытые пункты</h3>
+              <p class="case-problem">
+                <strong>Откуда выросла задача:</strong> предпринимателям, самозанятым и арендаторам часто присылают чужой договор с просьбой «подписать до вечера». Мелкие ловушки про удержание залога и пени замечают уже тогда, когда начался конфликт.
+              </p>
+              <ul class="case-features">
+                <li><strong>Проверка со стороны вашей выгоды</strong> (арендатор, подрядчик или заказчик) плюс сверка по чек-листу того, чего в тексте <em>вообще забыли прописать</em>.</li>
+                <li><strong>Строгая опора на текст документа:</strong> каждое замечание привязано к точной цитате и номеру пункта, без отсебятины.</li>
+                <li>Перевод казённых формулировок на нормальный русский язык, готовые вопросы второй стороне и выгрузка аккуратного отчёта в Word или PDF.</li>
+              </ul>
+              <div class="case-for-business">
+                <strong>Что можем собрать для вашей компании:</strong> автоматическую проверку типовых договоров, смет и заявок, калькуляторы расчёта заказов и внутренние базы знаний для сотрудников.
+              </div>
+              <div class="case-actions">
+                <a href="#contact" class="btn btn-primary" data-prefill="Интересует сервис автоматизации работы с документами / заявками">Автоматизировать рутину</a>
+              </div>
+            </div>
+
+            <!-- Интерактивное демо разбора договоров -->
+            <div class="case-visual">
+              <div class="ai-sim">
+                <div class="ai-sim-top">
+                  <span>Нажмите на тип договора, чтобы посмотреть пример разбора:</span>
+                  <div class="ai-clause-btns">
+                    <button class="clause-btn active" data-clause="rent">Аренда помещения</button>
+                    <button class="clause-btn" data-clause="contractor">Договор подряда</button>
+                    <button class="clause-btn" data-clause="supply">Поставка товара</button>
+                  </div>
+                </div>
+
+                <div class="ai-sim-body" id="aiSimOutput">
+                  <!-- Заполняется из script.js -->
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- УСЛУГИ И ПРОЗРАЧНЫЕ ЦЕНЫ -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Что делаем и сколько стоит</span>
+          <h2>Честные расценки без раздутых смет</h2>
+          <p>У нас компактная команда из трёх человек без дорогого офиса и лишних звеньев — вы платите за дизайн и рабочую разработку, а не за содержание штата посредников.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tag">Срок: 1–3 дня</div>
+            <h3>Навести порядок и дизайн</h3>
+            <div class="price-value">от 10 000 ₽</div>
+            <p class="price-desc">Когда нужно быстро освежить внешний вид компании, поправить старый сайт или закрыть юридические требования.</p>
+            <ul>
+              <li>Приведение сайта в порядок по 152-ФЗ (политика, согласия, формы, перенос на российский хостинг)</li>
+              <li>Оформление карточек для Яндекс Карт, 2ГИС, Avito и VK</li>
+              <li>Логотип и аккуратный фирменный стиль</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost btn-block" data-prefill="Нужно обновить дизайн / привести сайт в порядок по 152-ФЗ">Обсудить задачу</a>
+          </div>
+
+          <div class="price-card price-card-featured">
+            <div class="featured-ribbon">Чаще всего берут</div>
+            <div class="price-tag">Срок: 4–10 дней</div>
+            <h3>Сайт или бот для приёма заказов</h3>
+            <div class="price-value">от 25 000 ₽</div>
+            <p class="price-desc">Чтобы клиенту было легко посмотреть ваши услуги, прикинуть цену и записаться в любое время суток.</p>
+            <ul>
+              <li>Одностраничный или многостраничный сайт с калькулятором ИЛИ магазин / бот записи в Telegram и MAX</li>
+              <li>Чистый современный дизайн под телефоны и компьютеры</li>
+              <li>Простая админка: менять цены и товары сможете сами</li>
+              <li>Бесплатный набросок главного экрана за первые сутки</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block" data-prefill="Нужен сайт или Telegram-бот для заявок (от 25 000 ₽)">Попросить бесплатный макет</a>
+          </div>
+
+          <div class="price-card">
+            <div class="price-tag">Срок: 2–4 недели</div>
+            <h3>Веб-сервис или мобильное приложение</h3>
+            <div class="price-value">от 50 000 ₽</div>
+            <p class="price-desc">Когда бизнесу тесно в таблицах и нужна своя система для клиентов, мастеров или работы с документами.</p>
+            <ul>
+              <li>Личный кабинет клиента + мобильное приложение (Android / iOS / Mini App) с push-уведомлениями</li>
+              <li>Внутренние сервисы учёта, расписания и проверки документов</li>
+              <li>Связка с CRM, складом и приёмом оплаты (СБП / карты)</li>
+              <li>Спокойная техподдержка и развитие от 7 000 ₽ в месяц</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost btn-block" data-prefill="Интересует разработка веб-сервиса или мобильного приложения">Прикинуть смету</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР СТОИМОСТИ -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="calc-box">
+          <div class="calc-controls">
+            <span class="eyebrow">Быстрый расчёт</span>
+            <h2>Прикиньте примерный бюджет за полминуты</h2>
+
+            <div class="calc-group">
+              <label class="calc-label">1. Какая задача стоит сейчас?</label>
+              <div class="calc-options" id="calcTypeGroup">
+                <button type="button" class="calc-opt active" data-price="25000" data-days="5" data-name="Сайт для услуг или компании">🌐 Сайт для компании</button>
+                <button type="button" class="calc-opt" data-price="22000" data-days="5" data-name="Telegram / MAX бот или магазин">🤖 Бот или TG-магазин</button>
+                <button type="button" class="calc-opt" data-price="35000" data-days="8" data-name="Автоматизация документов и заявок">📄 Сервис под документы</button>
+                <button type="button" class="calc-opt" data-price="65000" data-days="16" data-name="Личный кабинет + мобильное приложение">📱 Кабинет + мобилка</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <label class="calc-label">2. Что ещё понадобится?</label>
+              <div class="calc-addons" id="calcAddonsGroup">
+                <label class="addon-check">
+                  <input type="checkbox" value="8000" data-days="2" data-name="Онлайн-оплата (СБП и карты)" />
+                  <span>💳 Приём оплаты и СБП (+8 000 ₽)</span>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="10000" data-days="2" data-name="Онлайн-запись и автоответы 24/7" />
+                  <span>💬 Запись и ответы 24/7 (+10 000 ₽)</span>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="9000" data-days="2" data-name="Связка с CRM, складом или таблицами" />
+                  <span>🔗 Выгрузка в CRM / таблицы (+9 000 ₽)</span>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" value="6000" data-days="1" data-name="Фирменный стиль и пакет 152-ФЗ" checked />
+                  <span>🛡️ Дизайн с нуля + 152-ФЗ (+6 000 ₽)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div class="summary-label">Примерная вилка по проекту:</div>
+            <div class="summary-price" id="calcTotalPrice">31 000 ₽</div>
+            <div class="summary-meta">
+              <span>⏱ По времени: <strong id="calcTotalDays">~6 дн.</strong></span>
+              <span>🏢 В крупном агентстве СПб: <s id="calcAgencyPrice">~55 000 ₽</s></span>
+            </div>
+            <div class="summary-bonus">
+              🤝 <strong>Никаких авансов вслепую:</strong> сначала бесплатно покажем живой набросок вашего проекта, обсудим с менеджером детали и только потом бьём по рукам.
+            </div>
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="calcApplyBtn">
+              Отправить расчёт менеджеру
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАК МЫ РАБОТАЕМ -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Как строим работу</span>
+          <h2>Спокойно, по делу и на человеческом языке</h2>
+          <p>Вам не придётся разбираться в технических дебрях или вылавливать ушедшего в закат фрилансера — за связь отвечает выделенный менеджер, а за код — два разработчика.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Короткий разговор</h3>
+            <p>Списываемся или созваниваемся на 15 минут. Наш менеджер без сложных терминов выясняет, как устроен ваш бизнес и что нужно получить на выходе.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Набросок за сутки</h3>
+            <p>Разработчики собирают живой первый экран сайта или тестового бота под вашу компанию. Денег за это не берём — смотрите и решаете.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Договор и сборка</h3>
+            <p>Фиксируем цену и дату сдачи (50% предоплата, официальный чек). Два разработчика параллельно делают интерфейс и серверную часть, а менеджер держит вас в курсе.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Передача ключей</h3>
+            <p>Оформляем домен и хостинг на вас, отдаём весь исходный код, записываем понятную видео-шпаргалку на 3 минуты и остаёмся на связи.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <span class="eyebrow">Вопросы и ответы</span>
+          <h2>О чём обычно спрашивают на берегу</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Кто именно будет заниматься моим проектом?</summary>
+            <p>Над задачами работает наша постоянная тройка в RayClay Studio: два разработчика (один отвечает за дизайн, сайты и мобильные интерфейсы, второй — за серверную часть, базы данных и ботов) и проектный менеджер. Менеджер всегда на связи, собирает материалы и переводит с программистского на нормальный язык.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Почему первый макет или демо-бота вы делаете бесплатно?</summary>
+            <p>У нас уже накоплены собственные рабочие модули для записи, каталогов и личных кабинетов, поэтому собрать аккуратный черновик под ваш бизнес мы можем за вечер. Вам не страшно начинать работу с новой студией, а нам проще показать уровень на деле, чем уговаривать на словах.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Работаете официально? Закрывающие документы будут?</summary>
+            <p>Да. Подписываем понятный договор с чётким перечнем работ и сроками, принимаем оплату от юрлиц, ИП и физлиц и выдаём официальные чеки и акт сдачи-приёмки.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Не останемся ли мы привязанными к вам после запуска?</summary>
+            <p>Нет. Домен, российский хостинг и доступы к боту изначально регистрируются на вас. Вы получаете чистый проект, которым полностью владеете. Если захотите, чтобы мы следили за сервером и помогали с доработками — есть необязательное сопровождение.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли встретиться вживую в Петербурге или области?</summary>
+            <p>Да, мы находимся в регионе. Быстрые вопросы удобнее решать в Telegram или по видеосвязи с показом экрана, а по крупным задачам в СПб и Ленобласти без проблем подъедем познакомиться лично.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ФОРМА ЗАЯВКИ И КОНТАКТЫ -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Связаться с нами</span>
+          <h2>Опишите задачу своими словами — завтра покажем первый вариант</h2>
+          <p>Не нужно составлять длинное ТЗ. Оставьте телефон или напишите в Telegram: менеджер ответит в течение 15 минут, спокойно разберём задачу и скажем честную вилку по цене.</p>
+
+          <div class="direct-contacts">
+            <a href="https://t.me/Pb02_47" id="js-tg-direct" target="_blank" rel="noopener noreferrer" class="contact-tile">
+              <span class="tile-icon">✈️</span>
+              <div>
+                <strong>Написать нам в Telegram</strong>
+                <span id="js-tg-handle">@Pb02_47</span>
+              </div>
+            </a>
+            <a href="tel:+79117448494" id="js-phone-direct" class="contact-tile">
+              <span class="tile-icon">📞</span>
+              <div>
+                <strong>Позвонить или написать в MAX</strong>
+                <span id="js-phone-display">+7 (911) 744-84-94</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="location-note">
+            📍 Санкт-Петербург, Мурино, Кудрово, Всеволожск, Гатчина, Выборг и удалённая работа с компаниями по всей России.
+          </div>
+        </div>
+
+        <form class="lead-form" id="leadForm">
+          <h3>Короткая заявка</h3>
+
+          <div class="form-field">
+            <label for="clientName">Как к вам обращаться *</label>
+            <input type="text" id="clientName" name="name" placeholder="Например, Алексей" required />
+          </div>
+
+          <div class="form-field">
+            <label for="clientContact">Телефон или @ник в Telegram / MAX *</label>
+            <input type="text" id="clientContact" name="contact" placeholder="+7 (911) 000-00-00 или @alexey" required />
+          </div>
+
+          <div class="form-field">
+            <label for="clientTask">Чем занимается компания и что хочется сделать</label>
+            <textarea id="clientTask" name="task" rows="3" placeholder="Например: автосервис во Всеволожске, нужен понятный сайт с ценами и запись клиентов через Telegram"></textarea>
+          </div>
+
+          <label class="consent-check">
+            <input type="checkbox" id="privacyConsent" required />
+            <span>
+              Соглашаюсь на обработку контактных данных согласно
+              <button type="button" class="link-btn" id="openPrivacyBtn">Политике конфиденциальности (152-ФЗ)</button>
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            Обсудить проект и получить макет
+          </button>
+
+          <div class="form-status" id="formStatus" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="js-footer-brand">RayClay Studio</strong> — разработка сайтов, Telegram-ботов, веб-сервисов и мобильных приложений.
+        <div class="footer-sub" id="js-footer-legal">Санкт-Петербург и Ленинградская область • Работаем официально по договору и чеку</div>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openPrivacyFooterBtn">Политика обработки ПДн (152-ФЗ)</button>
+        <a href="#cases">Работы</a>
+        <a href="#calculator">Калькулятор</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE БАННЕР (152-ФЗ) -->
+  <div class="cookie-banner" id="cookieBanner" hidden>
+    <p>Сайт использует только технические файлы cookie для сохранения настроек в браузере и не передаёт данные сторонним зарубежным сервисам.</p>
+    <button type="button" class="btn btn-primary btn-sm" id="acceptCookieBtn">Понятно</button>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПОЛИТИКИ 152-ФЗ -->
+  <div class="modal-backdrop" id="privacyModal" hidden>
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+      <div class="modal-header">
+        <h3 id="privacyModalTitle">Политика в отношении обработки персональных данных (152-ФЗ)</h3>
+        <button type="button" class="modal-close" id="closePrivacyBtn" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>1. Общие положения.</strong> Настоящая Политика составлена в соответствии с Федеральным законом РФ от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок работы с обращениями посетителей сайта RayClay Studio.</p>
+        <p><strong>2. Какие данные обрабатываются.</strong> Только те сведения, которые пользователь сам оставляет в форме обратной связи: имя, телефон или ник в мессенджере и краткое описание задачи.</p>
+        <p><strong>3. Цель обработки.</strong> Обратная связь с клиентом, оценка сроков и стоимости разработки, подготовка демонстрационного макета и оформление договора.</p>
+        <p><strong>4. Хранение и защита.</strong> Обработка данных ведётся на территории Российской Федерации. Контакты не передаются третьим лицам и не используются для спам-рассылок.</p>
+        <p><strong>5. Отзыв согласия.</strong> Вы можете в любой момент попросить удалить ваши контактные данные, написав нам по контактам, указанным на сайте.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
