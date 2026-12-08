@@ -107,8 +107,16 @@ document.addEventListener('DOMContentLoaded', () => {
           hydrateIframe(pane.querySelector('iframe[data-src]'));
         }
       });
-      requestAnimationFrame(scaleAllPreviews);
+      scaleAllPreviews();
     });
+  });
+
+  // Фоновая предзагрузка 3 вкладок первого экрана, чтобы переключение было мгновенным без мигания
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.hero-showcase iframe[data-src]').forEach(hydrateIframe);
+      scaleAllPreviews();
+    }, 500);
   });
 
   // 5. Переключатель экранов PetCare
