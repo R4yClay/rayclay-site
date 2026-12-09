@@ -308,4 +308,46 @@ document.addEventListener('DOMContentLoaded', () => {
   privacyModal?.addEventListener('click', (e) => {
     if (e.target === privacyModal) privacyModal.hidden = true;
   });
+
+  // 10. Подсветка активного раздела (Scroll-Spy) и кнопка «Наверх»
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  const navSections = ['top', 'cases', 'services', 'calculator', 'process', 'faq', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  const desktopNavLinks = document.querySelectorAll('.main-nav a');
+  const dockLinks = document.querySelectorAll('.mobile-dock .dock-link');
+
+  function setActiveNav(activeId) {
+    desktopNavLinks.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`);
+    });
+    dockLinks.forEach((a) => {
+      const target = a.getAttribute('data-dock-target');
+      a.classList.toggle('active', target === activeId);
+    });
+  }
+
+  function onScrollUpdate() {
+    if (scrollTopBtn) {
+      scrollTopBtn.hidden = window.scrollY < 450;
+    }
+    const scrollPos = window.scrollY + 140;
+    let currentId = 'top';
+    for (const sec of navSections) {
+      if (sec.offsetTop <= scrollPos) {
+        currentId = sec.id;
+      }
+    }
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
+      currentId = 'contact';
+    }
+    setActiveNav(currentId);
+  }
+
+  window.addEventListener('scroll', onScrollUpdate, { passive: true });
+  onScrollUpdate();
+
+  scrollTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 });
