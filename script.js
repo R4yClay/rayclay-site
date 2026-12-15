@@ -136,7 +136,8 @@ $('#order').onclick = () => {
   addBrief('Хочу обсудить проект, похожий на «' + current.title + '».');
   location.hash = 'contact';
 };
-$('#privacy-open').onclick = () => $('#privacy').showModal();
+$$('[data-privacy]').forEach(button => button.onclick = () => $('#privacy').showModal());
+$('#terms-open').onclick = () => $('#terms').showModal();
 $$('dialog').forEach(dialog => {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.onclick = event => {
@@ -223,3 +224,112 @@ $('#copy').onclick = async () => {
     feedback.textContent = 'Браузер запретил копирование. Скопируйте выделенный текст вручную.';
   }
 };
+
+// This acknowledgement is local to the brief. The site does not submit messages.
+const messageConsent = $('#message-consent');
+$('#brief-chat').onclick = event => {
+  if (!messageConsent.checked) {
+    event.preventDefault();
+    feedback.textContent = 'Чтобы перейти к обсуждению брифа, подтвердите согласие на обработку данных.';
+    messageConsent.focus();
+  }
+};
+messageConsent.onchange = () => feedback.textContent = '';
+
+const cookiePanel = $('#cookies');
+const cookieOpen = $('#cookie-open');
+const rememberEstimate = $('#remember-estimate');
+const rememberFilter = $('#remember-filter');
+const day = 86400;
+const consentKey = 'rayclay_choices_v1';
+const estimateKey = 'rayclay_estimate_v1';
+const filterKey = 'rayclay_filter_v1';
+
+function getChoice() {
+  try {
+    const value = document.cookie.split('; ').find(item => item.startsWith(consentKey + '='));
+    const flags = value?.split('=')[1];
+    return /^[01]{2}$/.test(flags) ? flags : null;
+  } catch {
+    return null;
+  }
+}
+
+// Only store calculator options and a category, never text or contact details.
+function storePreference(key, value) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify({ value, expires: Date.now() + 30 * day * 1000 }));
+  } catch {
+    // All interactions still work when the browser blocks storage.
+  }
+}
+function loadPreference(key, allowed) {
+  try {
+    const data = allowed && JSON.parse(localStorage.getItem(key));
+    if (data && Number.isFinite(data.expires) && data.expires > Date.now()) return data.value;
+  } catch {
+    // Ignore unavailable or malformed browser data.
+  }
+  storePreference(key, null);
+  return null;
+}
+function saveEstimate() {
+  if (getChoice()?.[0] === '1') {
+    storePreference(estimateKey, { type: type.value, extras: extras.map(input => input.checked) });
+  }
+}
+function saveFilter() {
+  if (getChoice()?.[1] === '1') {
+    storePreference(filterKey, $('[data-filter][aria-pressed=true]').dataset.filter);
+  }
+}
+function showCookiePanel(fromFooter = false) {
+  const choice = getChoice();
+  rememberEstimate.checked = choice?.[0] === '1';
+  rememberFilter.checked = choice?.[1] === '1';
+  cookiePanel.hidden = false;
+  cookieOpen.setAttribute('aria-expanded', 'true');
+  if (fromFooter) $('#cookie-close').focus({ preventScroll: true });
+}
+function hideCookiePanel() {
+  cookiePanel.hidden = true;
+  cookieOpen.setAttribute('aria-expanded', 'false');
+  if (cookieOpen.getBoundingClientRect().top < innerHeight) cookieOpen.focus({ preventScroll: true });
+}
+function applyChoice(flags) {
+  try {
+    const secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = consentKey + '=' + flags + '; Path=/; Max-Age=' + 180 * day + '; SameSite=Lax' + secure;
+  } catch {
+    // Browsers can disallow cookies, even when local storage is available.
+  }
+  if (flags[0] === '0') storePreference(estimateKey, null);
+  else saveEstimate();
+  if (flags[1] === '0') storePreference(filterKey, null);
+  else saveFilter();
+  hideCookiePanel();
+}
+
+cookieOpen.onclick = () => showCookiePanel(true);
+$('#cookie-close').onclick = hideCookiePanel;
+$('#cookie-reject').onclick = () => applyChoice('00');
+$('#cookie-save').onclick = () => applyChoice((rememberEstimate.checked ? '1' : '0') + (rememberFilter.checked ? '1' : '0'));
+cookiePanel.onkeydown = event => {
+  if (event.key === 'Escape') hideCookiePanel();
+};
+
+const savedChoice = getChoice();
+const savedEstimate = loadPreference(estimateKey, savedChoice?.[0] === '1');
+const savedFilter = loadPreference(filterKey, savedChoice?.[1] === '1');
+if (savedEstimate && [...type.options].some(option => option.value === savedEstimate.type)
+    && Array.isArray(savedEstimate.extras)) {
+  type.value = savedEstimate.type;
+  extras.forEach((input, i) => input.checked = savedEstimate.extras[i] === true);
+  calculate();
+}
+filters.find(button => button.dataset.filter === savedFilter)?.click();
+if (!savedChoice) showCookiePanel();
+$('#calculator').addEventListener('change', saveEstimate);
+$$('#prices a').forEach(row => row.addEventListener('click', saveEstimate));
+filters.forEach(button => button.addEventListener('click', saveFilter));

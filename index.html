@@ -14,10 +14,10 @@
   <meta property="og:description" content="Посмотрите работы команды из Петербурга и рассчитайте бюджет своего проекта.">
   <meta property="og:image" content="https://rayclay.ru/assets/knot.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script defer src="script.js?v=7"></script>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script defer src="script.js?v=8"></script>
 </head>
 <body id="top">
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -132,9 +132,19 @@
           <label for="task">Ваш проект</label>
           <textarea id="task" rows="5" maxlength="1200" placeholder="Например, нужен сайт для сети кофеен с меню и предзаказом"></textarea>
           <p>Скопируйте текст и вставьте его в чат. Сообщение отправляете вы сами.</p>
+          <div class="consent-row">
+            <input id="message-consent" type="checkbox" autocomplete="off" aria-describedby="consent-links">
+            <div>
+              <label for="message-consent">Согласен на обработку данных, которые отправлю в Telegram, для ответа на мой запрос.</label>
+              <div id="consent-links">
+                <button class="text-link" id="terms-open">Условия согласия</button>
+                <button class="text-link" data-privacy>Политика конфиденциальности</button>
+              </div>
+            </div>
+          </div>
           <div class="actions">
             <button id="copy" class="btn primary">Скопировать бриф</button>
-            <a class="btn outline" href="https://t.me/ray_clayb" target="_blank" rel="noopener noreferrer">Открыть Telegram<svg><use href="#diagonal"/></svg></a>
+            <a id="brief-chat" class="btn outline" href="https://t.me/ray_clayb" target="_blank" rel="noopener noreferrer">Открыть Telegram<svg><use href="#diagonal"/></svg></a>
           </div>
           <div role="status" id="feedback"></div>
         </div>
@@ -144,15 +154,43 @@
   <footer>
     <div class="wrap">
       <span>© RayClay Studio</span>
-      <button id="privacy-open">Конфиденциальность</button>
+      <button id="privacy-open" data-privacy>Конфиденциальность</button>
+      <button id="cookie-open" aria-controls="cookies" aria-expanded="false">Настройки cookie</button>
       <a href="#top">Наверх ↑</a>
     </div>
   </footer>
+  <aside id="cookies" aria-labelledby="cookie-heading" hidden>
+    <div class="cookie-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-9.5-9.5 5 5 0 0 0 5 5 4.5 4.5 0 0 0 4.5 4.5Z"/><path stroke-width="2.8" d="M8 9h.01M14 15h.01M8 15h.01"/></svg>
+      <h2 id="cookie-heading">Настройки cookie</h2>
+      <button id="cookie-close" aria-label="Закрыть без изменений"><svg class="close-icon"><use href="#plus"/></svg></button>
+    </div>
+    <p>В cookie сохраним ваш выбор. Что ещё запомнить в этом браузере на 30 дней? <button class="text-link" data-privacy>Подробнее</button></p>
+    <div class="choices">
+      <label><input id="remember-estimate" type="checkbox" autocomplete="off">Настройки сметы</label>
+      <label><input id="remember-filter" type="checkbox" autocomplete="off">Фильтр работ</label>
+    </div>
+    <div class="actions">
+      <button id="cookie-reject" class="btn compact outline">Отклонить все</button>
+      <button id="cookie-save" class="btn compact black">Сохранить выбор</button>
+    </div>
+  </aside>
+  <dialog id="terms" aria-labelledby="terms-title">
+    <button class="round close" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
+    <h3 id="terms-title">Согласие на обработку данных</h3>
+    <p>Я разрешаю RayClay Studio использовать моё имя, контакт в Telegram и сведения о проекте, которые сам отправлю в чат, чтобы ответить на запрос и подготовить смету.</p>
+    <p>Согласие относится только к этому обращению и действует до завершения обсуждения или отзыва. Отозвать его можно сообщением в Telegram на @ray_clayb. Согласие на рекламу не запрашивается.</p>
+    <p>Галочка действует на этой странице. Сайт не сохраняет её и не передаёт бриф автоматически.</p>
+  </dialog>
   <dialog id="privacy" aria-labelledby="policy-title">
     <button class="round close" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
     <h3 id="policy-title">Конфиденциальность</h3>
     <p>Калькулятор и черновик работают в браузере. Сайт не отправляет их содержимое на сервер. По кнопке «Скопировать бриф» текст помещается в буфер обмена вашего устройства.</p>
     <p>При переходе в Telegram действуют правила этого сервиса. В переписке мы используем присланные сведения для ответа, оценки проекта и подготовки предложения. Запросить удаление переписки можно у @ray_clayb.</p>
+    <h4>Cookie и настройки</h4>
+    <p>Когда вы сохраняете выбор или отказываетесь от дополнительных настроек, технический cookie запоминает решение на 180 дней. Если закрыть окно крестиком, выбор не изменится.</p>
+    <p>По вашему разрешению браузер хранит вид услуги и выбранные функции калькулятора, а также фильтр работ до 30 дней с последнего изменения. Текст брифа и контакты в эти настройки не входят.</p>
+    <p>Изменить решение можно в разделе «Настройки cookie» внизу страницы. При отключении опции сайт удалит её сохранённые значения из браузера.</p>
     <p>При загрузке страниц и файлов хостинг может регистрировать технические сведения о запросах, включая IP-адрес. На сайте нет рекламных трекеров.</p>
   </dialog>
   <dialog id="viewer" aria-labelledby="project-title">
