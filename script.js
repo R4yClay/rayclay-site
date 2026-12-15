@@ -202,24 +202,28 @@ const PROJECTS = [
 const SPOTLIGHT_ITEMS = [
   {
     title: 'PetCare — Веб-кабинет и приложение',
+    meta: 'Веб-сервис + Android APK + iOS • от 55 000 ₽',
     desc: 'Единый кабинет клиента, календарь процедур, Android APK / iOS и фоновые push-напоминания.',
     img: 'assets/petcare/home-desktop.png',
     projectId: 'petcare'
   },
   {
     title: 'NordHaus — Загородные дома и бани ЛО',
+    meta: 'Сайт застройщика + калькулятор • 6–8 дней • от 28 000 ₽',
     desc: 'Каталог проектов с фильтрами и живой калькулятор сметы строительства по площади и фундаменту.',
     project: PROJECTS[0],
     projectId: 'nordhaus'
   },
   {
     title: 'БОКС 47 — Автосервис и детейлинг',
+    meta: 'Сайт автоцентра + запись в бокс • 5–7 дней • от 25 000 ₽',
     desc: 'Онлайн-запись на свободное время в бокс и автоматический пересчёт прайса по типу кузова автомобиля.',
     project: PROJECTS[1],
     projectId: 'box47'
   },
   {
     title: 'СкладПро — Внутренняя CRM и склад',
+    meta: 'Веб-система заказов и остатков • 2–3 недели • от 55 000 ₽',
     desc: 'Панель управления заказами, смена статусов сборки в один клик и контроль остатков по складам.',
     project: PROJECTS[3],
     projectId: 'skladpro'
@@ -429,9 +433,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderSpotlight() {
     const item = SPOTLIGHT_ITEMS[spotIdx];
-    setTxt('spotIndex', `ПРОЕКТ 0${spotIdx + 1} / 0${SPOTLIGHT_ITEMS.length}`);
+    setTxt('spotIndex', `ИЗБРАННЫЙ КЕЙС 0${spotIdx + 1} / 0${SPOTLIGHT_ITEMS.length}`);
     setTxt('spotTitle', item.title);
+    setTxt('spotMeta', item.meta || '');
     setTxt('spotDesc', item.desc);
+    document.querySelectorAll('[data-spot-idx]').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.spotIdx) === spotIdx);
+    });
     if (!spotStage) return;
 
     if (item.img) {
@@ -440,6 +448,19 @@ document.addEventListener('DOMContentLoaded', () => {
       spotStage.innerHTML = renderCoverMarkup(item.project);
     }
   }
+
+  document.querySelectorAll('[data-spot-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      spotIdx = Number(btn.dataset.spotIdx) || 0;
+      renderSpotlight();
+    });
+  });
+
+  document.querySelectorAll('[data-open-home-demo]').forEach((el) => {
+    el.addEventListener('click', () => {
+      openDemoViewer(el.getAttribute('data-open-home-demo'));
+    });
+  });
 
   document.getElementById('spotPrev')?.addEventListener('click', () => {
     spotIdx = (spotIdx - 1 + SPOTLIGHT_ITEMS.length) % SPOTLIGHT_ITEMS.length;

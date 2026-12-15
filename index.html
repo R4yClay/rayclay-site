@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- ВЕРХНЯЯ ШАПКА СТУДИИ + ВКЛАДКИ -->
@@ -87,59 +87,68 @@
     <div class="deck-track" id="deckTrack">
 
       <!-- =========================================================
-           ВКЛАДКА 01: СТУДИЯ (ГЛАВНЫЙ ЭКРАН)
+           ВКЛАДКА 01: СТУДИЯ (ГЛАВНАЯ СТРАНИЦА — ПОЛНЫЙ ОБЗОР)
            ========================================================= -->
       <section class="deck-slide is-active" data-tab-index="0" data-tab-hash="top" data-tab-title="Студия" aria-label="01 Студия">
         <div class="shell slide-pad">
           <!-- Верхняя техническая строка -->
           <div class="meta-bar">
-            <span class="meta-chip"><i class="status-dot"></i> СПб и Ленобласть • Работаем по всей России</span>
+            <span class="meta-chip"><i class="status-dot"></i> Санкт-Петербург и Ленобласть • Работаем по всей России</span>
+            <span class="meta-slot">Свободно 1 окно на запуск проекта на этой неделе</span>
             <span class="meta-hint">Листайте разделы свайпом или стрелками ← →</span>
           </div>
 
+          <!-- 1. ПЕРВЫЙ ЭКРАН -->
           <div class="hero-editorial">
             <div class="hero-left">
-              <p class="kicker">[01] Прикладная веб- и мобильная разработка</p>
+              <p class="kicker">[01] Инженерная студия прикладной разработки</p>
               <h1>
-                Проектируем сайты, сервисы и приложения, за которые не стыдно перед клиентами.
+                Делаем сайты, сервисы и приложения, которые <span class="hl-underline">приносят заявки</span>, а не просто висят в сети.
               </h1>
               <p class="hero-text">
-                Мы — <strong>RayClay Studio</strong>, сработанная тройка из Петербурга: два инженера-разработчика и проектный менеджер. Без раздутого штата и пустых презентаций: <strong>за первые сутки бесплатно собираем рабочий макет</strong> на вашем материале, чтобы вы увидели подход в деле до договора.
+                Мы — <strong>RayClay Studio</strong>, сработанная команда из Петербурга: два инженера-разработчика и проектный менеджер. Пишем чистый быстрый код под смартфоны без абонентской платы конструкторам. <strong>За первые 24 часа бесплатно соберём живой рабочий макет</strong> под ваш бизнес — платите только тогда, когда видите результат.
               </p>
 
               <div class="cta-group">
                 <button type="button" class="btn-accent btn-lg" data-go-tab="1">
-                  Смотреть 12 живых работ
+                  Смотреть все 12 работ
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                 </button>
-                <button type="button" class="btn-outline btn-lg" data-go-tab="3">
-                  Прикинуть смету за 30 сек
+                <button type="button" class="btn-outline btn-lg" data-prefill="Хотим бесплатно посмотреть живой набросок первого экрана под наш бизнес за 24 часа">
+                  Получить макет за 24ч (0 ₽)
+                </button>
+                <button type="button" class="btn-ghost-inline" data-go-tab="3">
+                  Калькулятор сметы →
                 </button>
               </div>
 
-              <!-- Паспорт команды в виде чертёжной таблицы -->
-              <div class="ledger-specs">
+              <!-- Паспорт студии (4 конкретные цифры) -->
+              <div class="ledger-specs ledger-specs-4">
                 <div class="ledger-cell">
                   <span class="ledger-num">3 чел.</span>
-                  <span class="ledger-cap">два разработчика в коде и менеджер на прямой связи</span>
+                  <span class="ledger-cap">2 разработчика и менеджер проекта в штате</span>
                 </div>
                 <div class="ledger-cell">
                   <span class="ledger-num">24 часа</span>
-                  <span class="ledger-cap">до первого живого экрана под вашу компанию — за 0 ₽</span>
+                  <span class="ledger-cap">до живого прототипа на вашем примере — 0 ₽</span>
                 </div>
                 <div class="ledger-cell">
                   <span class="ledger-num">от 5 дней</span>
-                  <span class="ledger-cap">запуск под ключ с договором, чеком и передачей прав</span>
+                  <span class="ledger-cap">срок запуска готового сайта или бота под ключ</span>
+                </div>
+                <div class="ledger-cell">
+                  <span class="ledger-num">100% ваш</span>
+                  <span class="ledger-cap">код, домен и хостинг в РФ по договору и 152-ФЗ</span>
                 </div>
               </div>
             </div>
 
-            <!-- Правая колонка: интерактивный мини-слайдер избранных работ со стрелками ← / → -->
+            <!-- Правая колонка: интерактивный стенд 4 проектов с быстрыми кнопками и стрелками ← / → -->
             <div class="hero-right">
               <div class="spotlight-frame">
                 <div class="spotlight-top">
                   <div>
-                    <span class="mono-label" id="spotIndex">ПРОЕКТ 01 / 04</span>
+                    <span class="mono-label" id="spotIndex">ИЗБРАННЫЙ КЕЙС 01 / 04</span>
                     <h2 class="spotlight-title" id="spotTitle">PetCare — Веб-кабинет и приложение</h2>
                   </div>
                   <div class="mini-arrows">
@@ -152,37 +161,284 @@
                   </div>
                 </div>
 
-                <!-- Сцена превью -->
-                <div class="spotlight-stage" id="spotStage">
-                  <!-- Заполняется из script.js (реальный скриншот или интерактивная карточка с кнопкой запуска демо) -->
+                <!-- Быстрые кнопки переключения прямо над превью -->
+                <div class="spot-pills" id="spotPills" role="tablist" aria-label="Быстрый выбор примера">
+                  <button type="button" class="spot-pill active" data-spot-idx="0">PetCare App</button>
+                  <button type="button" class="spot-pill" data-spot-idx="1">Стройка ЛО</button>
+                  <button type="button" class="spot-pill" data-spot-idx="2">Автоцентр</button>
+                  <button type="button" class="spot-pill" data-spot-idx="3">Склад CRM</button>
                 </div>
 
+                <!-- Сцена превью -->
+                <div class="spotlight-stage" id="spotStage"></div>
+
                 <div class="spotlight-foot">
-                  <p id="spotDesc">Единый кабинет клиента, календарь процедур, Android APK / iOS и фоновые push-напоминания.</p>
-                  <button type="button" class="text-action" id="spotOpenBtn">Открыть проект →</button>
+                  <div>
+                    <span class="spot-price-tag" id="spotMeta">Веб + Android APK + iOS • Push 24/7</span>
+                    <p id="spotDesc">Единый кабинет клиента, календарь процедур, Android APK / iOS и фоновые push-напоминания.</p>
+                  </div>
+                  <button type="button" class="btn-ink btn-sm" id="spotOpenBtn">Открыть демо ↗</button>
                 </div>
               </div>
             </div>
           </div>
 
+          <!-- 2. ЧТО МЫ ЗАКРЫВАЕМ ПОД КЛЮЧ (4 НАПРАВЛЕНИЯ С ЦЕНАМИ И СРОКАМИ НА ГЛАВНОЙ) -->
+          <div class="home-section">
+            <div class="home-sec-head">
+              <div>
+                <p class="kicker">[ЧТО МЫ СОБИРАЕМ] Четыре основных направления</p>
+                <h2>Закрываем весь цикл: от дизайна и вёрстки до сервера и оплат</h2>
+              </div>
+              <p class="header-aside">
+                Сразу показываем честные стартовые вилки и сроки, чтобы вы понимали порядок бюджета ещё до первого созвона.
+              </p>
+            </div>
+
+            <div class="cap-bento">
+              <article class="cap-card">
+                <div class="cap-card-top">
+                  <span class="cap-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>
+                  </span>
+                  <span class="cap-term">5–8 дней</span>
+                </div>
+                <h3>Сайты компаний с расчётом цены</h3>
+                <div class="cap-price">от 25 000 ₽</div>
+                <p>Индивидуальные сайты для стройки, производства, клиник и автосервисов. Интерактивные калькуляторы сметы, фильтры каталога и мгновенная загрузка на мобильном интернете.</p>
+                <div class="cap-tags">
+                  <span>Без абонентки конструкторам</span>
+                  <span>Калькулятор сметы</span>
+                  <span>SEO-структура</span>
+                </div>
+                <button type="button" class="cap-link" data-go-tab="1">Смотреть 7 примеров сайтов →</button>
+              </article>
+
+              <article class="cap-card">
+                <div class="cap-card-top">
+                  <span class="cap-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>
+                  </span>
+                  <span class="cap-term">10–18 дней</span>
+                </div>
+                <h3>Мобильные приложения и Mini Apps</h3>
+                <div class="cap-price">от 45 000 ₽</div>
+                <p>Собственная доставка еды и предзаказ кофе без 30% комиссии агрегаторов, онлайн-запись в салон или барбершоп, электронные карты лояльности со штампами, сборки Android и iOS.</p>
+                <div class="cap-tags">
+                  <span>Android APK / iOS</span>
+                  <span>Telegram Mini App</span>
+                  <span>Карты лояльности</span>
+                </div>
+                <button type="button" class="cap-link" data-open-home-demo="kofetochka">Пощёлкать демо приложения ↗</button>
+              </article>
+
+              <article class="cap-card">
+                <div class="cap-card-top">
+                  <span class="cap-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg>
+                  </span>
+                  <span class="cap-term">2–4 недели</span>
+                </div>
+                <h3>Личные кабинеты и складские CRM</h3>
+                <div class="cap-price">от 55 000 ₽</div>
+                <p>Внутренние веб-системы, когда бизнесу уже тесно в таблицах: управление заказами и сборкой, контроль критических остатков, расписание врачей и push-напоминания клиентам.</p>
+                <div class="cap-tags">
+                  <span>FastAPI + PostgreSQL</span>
+                  <span>Роли сотрудников</span>
+                  <span>Push вместо SMS</span>
+                </div>
+                <button type="button" class="cap-link" data-open-home-demo="skladpro">Открыть демо СкладПро CRM ↗</button>
+              </article>
+
+              <article class="cap-card">
+                <div class="cap-card-top">
+                  <span class="cap-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                  </span>
+                  <span class="cap-term">1–5 дней</span>
+                </div>
+                <h3>Боты заказов, СБП и порядок по 152-ФЗ</h3>
+                <div class="cap-price">от 12 000 ₽</div>
+                <p>Быстрые боты записи и каталогов в Telegram и MAX, подключение эквайринга и оплаты по СБП с чеками, а также приведение действующих сайтов в полное соответствие 152-ФЗ.</p>
+                <div class="cap-tags">
+                  <span>Оплата СБП / карты</span>
+                  <span>Связка с МойСклад</span>
+                  <span>Пакет 152-ФЗ</span>
+                </div>
+                <button type="button" class="cap-link" data-go-tab="3">Посчитать свою комплектацию →</button>
+              </article>
+            </div>
+          </div>
+
+          <!-- 3. ЖИВАЯ ВИТРИНА ПРЯМО НА ПЕРВОЙ СТРАНИЦЕ (3 ПОПУЛЯРНЫХ МАКЕТА В 1 КЛИК) -->
+          <div class="home-section">
+            <div class="home-sec-head">
+              <div>
+                <p class="kicker">[ПОПРОБУЙТЕ ВЖИВУЮ] Отраслевые решения</p>
+                <h2>Откройте и пощёлкайте готовые интерфейсы прямо сейчас</h2>
+              </div>
+              <div class="home-sec-cta">
+                <button type="button" class="btn-outline btn-sm" data-go-tab="1">Открыть все 12 проектов →</button>
+              </div>
+            </div>
+
+            <div class="home-teasers-grid">
+              <article class="teaser-card" data-open-home-demo="nordhaus">
+                <div class="teaser-cover" style="background:linear-gradient(135deg, #1b3529 0%, #2d5341 100%);">
+                  <span class="cover-type">Стройка и производство</span>
+                  <div class="teaser-mock">
+                    <strong>NordHaus ЛО — каркасные дома</strong>
+                    <span>Фильтр проектов + калькулятор сметы по площади и фундаменту</span>
+                  </div>
+                </div>
+                <div class="teaser-foot">
+                  <span>Интерактивный расчёт дома</span>
+                  <strong>Запустить демо ↗</strong>
+                </div>
+              </article>
+
+              <article class="teaser-card" data-open-home-demo="box47">
+                <div class="teaser-cover" style="background:linear-gradient(135deg, #121318 0%, #441f10 100%);">
+                  <span class="cover-type">Автосервис и услуги</span>
+                  <div class="teaser-mock teaser-mock-dark">
+                    <strong>БОКС 47 — сервис и детейлинг</strong>
+                    <span>Онлайн-бронь свободного бокса и автопересчёт цен под кузов</span>
+                  </div>
+                </div>
+                <div class="teaser-foot">
+                  <span>Запись по слотам времени</span>
+                  <strong>Запустить демо ↗</strong>
+                </div>
+              </article>
+
+              <article class="teaser-card" data-open-home-demo="dent">
+                <div class="teaser-cover" style="background:linear-gradient(135deg, #0369a1 0%, #0d9488 100%);">
+                  <span class="cover-type">Медицина и бьюти</span>
+                  <div class="teaser-mock">
+                    <strong>Северная Улыбка — стоматология</strong>
+                    <span>Окошки приёма к врачам, прайс по вкладкам и версия по ГОСТ</span>
+                  </div>
+                </div>
+                <div class="teaser-foot">
+                  <span>Расписание врачей + ГОСТ</span>
+                  <strong>Запустить демо ↗</strong>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 4. СОСТАВ КОМАНДЫ И ЧЕСТНОЕ СРАВНЕНИЕ ФОРМАТОВ -->
+          <div class="home-section">
+            <div class="team-compare-grid">
+              <!-- Левая часть: 3 человека в команде -->
+              <div class="roster-card">
+                <p class="kicker">[КТО ВЕДЁТ ПРОЕКТ] Штат RayClay Studio</p>
+                <h3>Компактная инженерная тройка без испорченного телефона</h3>
+                <p class="roster-intro">
+                  Над вашим заказом работают конкретные специалисты из Петербурга, а не цепочка субподрядчиков:
+                </p>
+
+                <div class="roster-list">
+                  <div class="roster-item">
+                    <span class="roster-idx">01</span>
+                    <div>
+                      <strong>Инженер интерфейсов и мобильных клиентов</strong>
+                      <p>Проектирует удобную навигацию под смартфоны, верстает сайты, собирает React-кабинеты и приложения под Android / iOS.</p>
+                    </div>
+                  </div>
+                  <div class="roster-item">
+                    <span class="roster-idx">02</span>
+                    <div>
+                      <strong>Инженер серверной части и автоматизации</strong>
+                      <p>Отвечает за базы данных, Python / FastAPI, Telegram-ботов, приём оплат по СБП, связку со складом и автотесты.</p>
+                    </div>
+                  </div>
+                  <div class="roster-item">
+                    <span class="roster-idx">03</span>
+                    <div>
+                      <strong>Проектный менеджер — ваше единое окно</strong>
+                      <p>На связи за 15 минут, говорит без сложного техжаргона, помогает собрать контент, фиксирует договорённости и сроки.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Правая часть: Сравнительная таблица -->
+              <div class="compare-card">
+                <span class="mono-label">ПОЧЕМУ С НАМИ ПРОЩЕ МАЛОМУ И СРЕДНЕМУ БИЗНЕСУ</span>
+                <h3>Золотая середина между частником и крупным агентством</h3>
+
+                <div class="compare-table" role="table" aria-label="Сравнение подходов">
+                  <div class="cmp-row cmp-head" role="row">
+                    <span role="columnheader">Что важно бизнесу</span>
+                    <span role="columnheader">Частник / Агентство</span>
+                    <span role="columnheader">RayClay Studio</span>
+                  </div>
+                  <div class="cmp-row" role="row">
+                    <span class="cmp-key">Старт до оплаты</span>
+                    <span class="cmp-old">Сначала аванс 50% и длинное ТЗ</span>
+                    <span class="cmp-us">Живой макет за 24 часа — 0 ₽</span>
+                  </div>
+                  <div class="cmp-row" role="row">
+                    <span class="cmp-key">Надёжность</span>
+                    <span class="cmp-old">Одиночка может пропасть или заболеть</span>
+                    <span class="cmp-us">2 взаимозаменяемых инженера + PM</span>
+                  </div>
+                  <div class="cmp-row" role="row">
+                    <span class="cmp-key">Бюджет проекта</span>
+                    <span class="cmp-old">В агентстве ×2–3 за офис и штат</span>
+                    <span class="cmp-us">Прямая цена разработки от 25 000 ₽</span>
+                  </div>
+                  <div class="cmp-row" role="row">
+                    <span class="cmp-key">Права и подписки</span>
+                    <span class="cmp-old">Часто сажают на платный конструктор</span>
+                    <span class="cmp-us">100% ваш чистый код и домен</span>
+                  </div>
+                  <div class="cmp-row" role="row">
+                    <span class="cmp-key">Документы и закон</span>
+                    <span class="cmp-old">Перевод на карту без гарантий</span>
+                    <span class="cmp-us">Договор, чек, акт и стандарт 152-ФЗ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. КОНТРАСТНЫЙ БАННЕР ТЕСТ-ДРАЙВА ЗА 24 ЧАСА -->
+          <div class="first-day-banner">
+            <div class="fdb-copy">
+              <span class="fdb-tag">БЕСПЛАТНЫЙ ТЕСТ-ДРАЙВ СТУДИИ • 24 ЧАСА</span>
+              <h3>Покажем, как будет выглядеть и работать ваш сайт или сервис, ещё до договора</h3>
+              <p>Пришлите ссылку на старый сайт, карточку на Яндекс Картах или просто опишите нишу в двух предложениях — завтра менеджер пришлёт готовый интерактивный набросок.</p>
+            </div>
+            <div class="fdb-actions">
+              <button type="button" class="btn-accent btn-lg" data-prefill="Хотим бесплатный живой набросок под нашу компанию за 24 часа">
+                Заказать бесплатный набросок
+              </button>
+              <a href="https://t.me/ray_clayb" target="_blank" rel="noopener noreferrer" class="fdb-tg-link">
+                Или написать в Telegram: <span style="white-space:nowrap">@ray_clayb ↗</span>
+              </a>
+            </div>
+          </div>
+
           <!-- Отрасли, с которыми работаем -->
           <div class="sectors-band">
-            <span class="mono-label">ОСНОВНЫЕ СФЕРЫ КЛИЕНТОВ В СПБ И ЛО:</span>
+            <span class="mono-label">ОПЫТ И ГОТОВЫЕ МОДУЛИ ПОД НИШИ СПБ И ЛО:</span>
             <div class="sectors-list">
               <span>Загородная стройка и мебель</span>
               <span>Автосервисы и детейлинг</span>
               <span>Частные клиники и стоматологии</span>
               <span>Кофейни, пекарни и доставка</span>
-              <span>Глэмпинги и загородные отели</span>
-              <span>Опт, логистика и учёт склада</span>
+              <span>Глэмпинги и базы отдыха</span>
+              <span>Опт, логистика и складской учёт</span>
             </div>
           </div>
 
           <!-- Нижний переход к следующей вкладке -->
           <div class="slide-pager">
-            <span class="pager-note">Раздел 01 из 05</span>
+            <span class="pager-note">Раздел 01 из 05 • Свайп влево для перехода дальше</span>
             <button type="button" class="pager-next" data-go-tab="1">
-              <span>Вправо: Витрина из 12 проектов</span>
+              <span>Вправо: Витрина всех 12 проектов</span>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </button>
           </div>
@@ -720,6 +976,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
