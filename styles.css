@@ -405,6 +405,7 @@ fieldset small s { font-size: 12px; margin-bottom: 0 }
 }
 [data-theme=dark] .showcase { --shadow: #000a }
 .devices {
+  touch-action: pan-y pinch-zoom;
   position: relative;
   aspect-ratio: 1.43;
   width: 100%;
@@ -422,7 +423,15 @@ fieldset small s { font-size: 12px; margin-bottom: 0 }
   display: block;
   transition: transform .35s ease;
 }
-.devices img { display: block; width: 100%; height: auto; user-select: none }
+.preview-screen { display: grid; overflow: hidden; isolation: isolate }
+.preview-screen img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+.preview-screen .outgoing { z-index: 1 }
 .laptop {
   top: 5%;
   width: 86%;
@@ -433,7 +442,7 @@ fieldset small s { font-size: 12px; margin-bottom: 0 }
   border: .3cqw solid #99999b;
   box-shadow: 0 2cqw 6cqw var(--shadow), inset 0 0 0 .22cqw #333436;
 }
-.laptop img { border-radius: 1.75cqw 1.75cqw .3cqw .3cqw }
+.laptop .preview-screen { border-radius: 1.75cqw 1.75cqw .3cqw .3cqw }
 .laptop::after {
   content: '';
   position: absolute;
@@ -446,6 +455,7 @@ fieldset small s { font-size: 12px; margin-bottom: 0 }
   box-shadow: inset 0 -.84cqw .4cqw #0004, 0 1.5cqw 2cqw var(--shadow);
 }
 .laptop::before {
+  z-index: 1;
   content: '';
   position: absolute;
   left: 45.5%;
@@ -467,7 +477,7 @@ fieldset small s { font-size: 12px; margin-bottom: 0 }
   transform: rotate(5deg);
   transform-origin: 50% 90%;
 }
-.phone-preview img { border-radius: 0 0 3.25cqw 3.25cqw }
+.phone-preview .preview-screen { border-radius: 0 0 3.25cqw 3.25cqw }
 .phone-preview::before {
   content: '';
   display: block;
@@ -475,6 +485,7 @@ fieldset small s { font-size: 12px; margin-bottom: 0 }
   height: 2.75cqw;
   margin-bottom: -1px;
   background: var(--phone-paper, #fffbf6);
+  transition: background-color .55s ease;
 }
 .phone-preview::after {
   content: '';
@@ -496,6 +507,8 @@ fieldset small s { font-size: 12px; margin-bottom: 0 }
 .showcase-nav button { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; border:1px solid var(--line) }
 .showcase-nav button:hover { background:var(--soft); border-color:var(--stroke) }
 .showcase-nav svg { width:17px }
+#pair-playback .play-icon, #pair-playback.paused .pause-icon { display:none }
+#pair-playback.paused .play-icon { display:block }
 #pair-count { font-size:13px; font-weight:630; font-variant-numeric:tabular-nums; letter-spacing:.06em }
 #pair-count span { color:var(--muted); font-weight:500 }
 @media (max-width: 1040px) {

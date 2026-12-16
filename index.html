@@ -19,8 +19,8 @@
   <meta name="theme-color" content="#ffffff">
   <script src="theme.js?v=10"></script>
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=9">
-  <link rel="stylesheet" href="styles.css?v=10">
-  <script defer src="script.js?v=10"></script>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script defer src="script.js?v=11"></script>
 </head>
 <body id="top">
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -73,16 +73,22 @@
       <div class="showcase" role="region" aria-label="Избранные проекты">
         <div class="devices">
           <a class="laptop" href="demos/nordhaus/" aria-label="Открыть демо NordHaus">
-            <img src="assets/showcase/nordhaus.webp" width="1340" height="843" fetchpriority="high" alt="">
+            <span class="preview-screen"><img src="assets/showcase/nordhaus.webp" width="1340" height="843" fetchpriority="high" alt=""></span>
           </a>
           <a class="phone-preview" href="demos/kofetochka/" aria-label="Открыть демо KofeТочка">
-            <img src="assets/showcase/kofetochka.webp" width="500" height="997" fetchpriority="high" alt="">
+            <span class="preview-screen"><img src="assets/showcase/kofetochka.webp" width="500" height="997" fetchpriority="high" alt=""></span>
           </a>
         </div>
         <div class="showcase-nav" hidden>
           <button id="pair-prev" aria-label="Предыдущая пара проектов"><svg class="left"><use href="#arrow"/></svg></button>
-          <span id="pair-count" aria-live="polite" aria-atomic="true"></span>
+          <span id="pair-count" aria-live="off" aria-atomic="true"></span>
           <button id="pair-next" aria-label="Следующая пара проектов"><svg><use href="#arrow"/></svg></button>
+          <button id="pair-playback" aria-label="Остановить автопоказ">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path class="pause-icon" d="M7 5v10M13 5v10" stroke-width="2.6"/>
+              <path class="play-icon" d="M6 4l10 6-10 6Z" fill="currentColor"/>
+            </svg>
+          </button>
         </div>
       </div>
     </section>
