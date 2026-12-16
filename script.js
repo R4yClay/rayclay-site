@@ -111,7 +111,7 @@ function showProject(project) {
     frame.removeAttribute('src');
     showScreen(screens[0]);
   } else {
-    frame.src = 'demos/' + project.id + '/index.html';
+    frame.src = 'demos/' + project.id + '/index.html?v=9';
     $('#open').href = frame.src;
   }
   if (!viewer.open) viewer.showModal();
@@ -163,27 +163,33 @@ const rates = $$('#prices a').map((row, index) => {
     title,
     scope: row.querySelector('span').textContent,
     price: Number(row.querySelector('data').value),
+    original: Number(row.querySelector('data').dataset.old),
     days: Number(row.dataset.days)
   };
 });
 extras.forEach(input => {
-  input.closest('label').querySelector('small').textContent = '+' + money(input.value);
+  const previous = document.createElement('s');
+  previous.textContent = '+' + money(input.dataset.old);
+  input.closest('label').querySelector('small').append(previous, '+' + money(input.value));
   input.onchange = calculate;
 });
 function calculate() {
   const rate = rates[type.value];
-  let { price, days } = rate;
+  let { price, original, days } = rate;
   const options = [];
   for (const input of extras) {
     if (!input.checked) continue;
     price += Number(input.value);
+    original += Number(input.dataset.old);
     days += Number(input.dataset.days);
     options.push(input.nextElementSibling.textContent.toLowerCase());
   }
   $('#scope').textContent = rate.scope;
+  $('#old-total').textContent = 'от ' + money(original);
+  $('#saving').textContent = 'Экономия ' + money(original - price);
   $('#total').textContent = 'от ' + money(price);
   $('#days').textContent = 'Срок в рабочих днях — от ' + days;
-  return [rate.title, ...options].join(' + ') + '. Бюджет от ' + money(price) + ', срок от ' + days + ' раб. дн.';
+  return [rate.title, ...options].join(' + ') + '. Бюджет со скидкой 60% от ' + money(price) + ', срок от ' + days + ' раб. дн.';
 }
 type.onchange = calculate;
 let lastEstimate;

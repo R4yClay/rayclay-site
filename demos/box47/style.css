@@ -1,0 +1,100 @@
+:root {
+  --ink: #fafaf9;
+  --paper: #101011;
+  --card: #1d1d1f;
+  --accent: #ff6828;
+  --on: #171515;
+  --radius: 10px;
+}
+.logo {
+  font-size: clamp(25px, 3vw, 42px);
+  font-style: italic;
+  letter-spacing: -0.08em;
+  transform: skew(-6deg);
+}
+.logo b,
+i,
+.price,
+.eyebrow {
+  color: var(--accent);
+}
+.cta,
+.pills button {
+  border-radius: 6px;
+}
+.garage {
+  background:
+    linear-gradient(90deg, #101011 4%, #101011ec 28%, transparent 79%),
+    url(../../assets/work/box47.webp) right 47% / 70% auto no-repeat;
+  border-block: 1px solid var(--line);
+}
+.hero-copy {
+  padding-block: clamp(58px, 7vw, 114px);
+}
+h1 {
+  font-size: clamp(52px, 7.3vw, 116px);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.97;
+}
+.hero-copy p {
+  max-width: 32ch;
+}
+#service button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 55px 1fr 18% 22%;
+  align-items: center;
+  text-align: left;
+  border-block-start: 1px solid var(--line);
+  padding: 22px 14px;
+  gap: 5px;
+}
+#service button[aria-pressed='true'],
+#service button:hover {
+  background: #ffffff0b;
+  color: var(--accent);
+}
+#service span {
+  font:
+    13px 'JetBrains Mono',
+    monospace;
+}
+#service strong,
+#service b {
+  font-size: clamp(17px, 1.8vw, 28px);
+  letter-spacing: -0.04em;
+}
+#service b {
+  text-align: right;
+}
+#booking {
+  margin-top: 34px;
+}
+#booking h2 {
+  margin: 19px 0;
+}
+@media (max-width: 720px) {
+  .garage {
+    background:
+      linear-gradient(0deg, #101011 4%, #101011d1 42%, transparent),
+      url(../../assets/work/box47.webp) center top / 100% auto no-repeat;
+  }
+  .hero-copy {
+    padding: 42vw 0 34px;
+  }
+  h1 {
+    font-size: 13.6vw;
+  }
+  #service button {
+    grid-template-columns: 1fr auto;
+    padding: 15px 8px;
+  }
+  #service b {
+    grid-area: 1/2;
+  }
+  #service span {
+    display: none;
+  }
+}

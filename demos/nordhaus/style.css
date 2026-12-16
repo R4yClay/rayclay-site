@@ -1,0 +1,77 @@
+:root {
+  --title: 'Playfair Display', serif;
+  --radius: 16px;
+  --paper: #f8f7f2;
+}
+.nh-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(470px, 43vw, 680px);
+  background: center 52% / cover url(../../assets/work/nordhaus.webp);
+  border-radius: 22px;
+  color: white;
+  padding: clamp(30px, 5vw, 84px) 5% 28px;
+}
+.nh-hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #091c12bd, transparent 90%), linear-gradient(0deg, #030c066e, transparent 40%);
+  border-radius: inherit;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+h1 {
+  line-height: 1.04;
+  font-size: clamp(52px, 6.1vw, 94px);
+}
+.photobar {
+  align-self: end;
+  margin-top: 36px;
+  border-top: 1px solid #ffffff50;
+  padding-top: 20px;
+  font-size: 14px;
+}
+.photobar button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffffff99;
+  border-radius: 50%;
+  font-size: 21px;
+}
+.photobar button:hover {
+  background: white;
+  color: var(--ink);
+}
+.house:hover {
+  color: var(--accent);
+  transform: translateY(-4px);
+}
+#smeta {
+  background: #ebece4;
+}
+#smeta .price {
+  margin: 22px 0 10px;
+  font-size: clamp(32px, 4vw, 60px);
+}
+@media (max-width: 720px) {
+  .nh-hero {
+    padding: 38px 23px 20px;
+    background-position: 56% center;
+  }
+  h1 {
+    font-size: clamp(34px, 10.4vw, 60px);
+  }
+  .photobar .row {
+    gap: 6px;
+  }
+  .hero-copy p {
+    max-width: 28ch;
+  }
+}

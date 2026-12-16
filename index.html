@@ -15,9 +15,9 @@
   <meta property="og:image" content="https://rayclay.ru/assets/knot.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=8">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script defer src="script.js?v=8"></script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script defer src="script.js?v=9"></script>
 </head>
 <body id="top">
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -31,7 +31,7 @@
       <a class="brand" href="#top"><img src="favicon.svg" width="36" height="36" alt="">RayClay Studio</a>
       <nav id="menu" aria-label="Основная навигация">
         <a href="#cases">Работы</a>
-        <a href="#services">Услуги и цены</a>
+        <a href="#services">Услуги и цены <b class="sale">−60%</b></a>
         <a href="#calculator">Калькулятор</a>
         <a href="#about">О студии</a>
       </nav>
@@ -68,18 +68,18 @@
     </section>
     <section id="services" class="wrap block">
       <div class="section-head">
-        <h2>Услуги и цены</h2>
-        <p>Стартовая стоимость и сроки в рабочих днях.<br>Точную смету согласуем до начала разработки.</p>
+        <h2>Услуги и цены <b class="sale">−60%</b></h2>
+        <p>Скидка уже учтена в ценах и калькуляторе.<br>Сроки указаны в рабочих днях.</p>
       </div>
       <div id="prices">
-        <a href="#calculator" data-days="10"><h3>Лендинг</h3><span>Одна страница до 7 блоков, адаптивный дизайн и форма заявки.</span><small>от 10 дней</small><data value="55000">от 55 000 ₽</data></a>
-        <a href="#calculator" data-days="20"><h3>Сайт компании</h3><span>До 5 страниц, раздел услуг, контакты, форма заявки и базовая SEO-настройка.</span><small>от 20 дней</small><data value="100000">от 100 000 ₽</data></a>
-        <a href="#calculator" data-days="7"><h3>Чат-бот</h3><span>Один сценарий для Telegram или MAX. Бот собирает заявки и передаёт их менеджеру.</span><small>от 7 дней</small><data value="45000">от 45 000 ₽</data></a>
-        <a href="#calculator" data-days="20"><h3>Telegram Mini App</h3><span>Мини-приложение с каталогом и корзиной. Заказы приходят в Telegram.</span><small>от 20 дней</small><data value="120000">от 120 000 ₽</data></a>
-        <a href="#calculator" data-days="30"><h3>Веб-сервис</h3><span>Личный кабинет с авторизацией, историей заказов и панелью управления.</span><small>от 30 дней</small><data value="220000">от 220 000 ₽</data></a>
-        <a href="#calculator" data-days="40"><h3>CRM под заказ</h3><span>База клиентов, воронка сделок, роли сотрудников и один отчёт.</span><small>от 40 дней</small><data value="350000">от 350 000 ₽</data></a>
-        <a href="#calculator" data-days="45"><h3>Мобильное приложение</h3><span>Первая версия для iOS или Android. Один основной сценарий и подключение к вашему API.</span><small>от 45 дней</small><data value="350000">от 350 000 ₽</data></a>
-        <a href="#calculator" data-days="8"><h3>Редизайн</h3><span>Обновляем дизайн и вёрстку одной страницы без замены движка сайта.</span><small>от 8 дней</small><data value="45000">от 45 000 ₽</data></a>
+        <a href="#calculator" data-days="10"><h3>Лендинг</h3><span>Одна страница до 7 блоков, адаптивный дизайн и форма заявки.</span><small>от 10 дней</small><div class="rate"><s>от 55 000 ₽</s><data value="22000" data-old="55000">от 22 000 ₽</data></div></a>
+        <a href="#calculator" data-days="20"><h3>Сайт компании</h3><span>До 5 страниц, раздел услуг, контакты, форма заявки и базовая SEO-настройка.</span><small>от 20 дней</small><div class="rate"><s>от 100 000 ₽</s><data value="40000" data-old="100000">от 40 000 ₽</data></div></a>
+        <a href="#calculator" data-days="7"><h3>Чат-бот</h3><span>Один сценарий для Telegram или MAX. Бот собирает заявки и передаёт их менеджеру.</span><small>от 7 дней</small><div class="rate"><s>от 45 000 ₽</s><data value="18000" data-old="45000">от 18 000 ₽</data></div></a>
+        <a href="#calculator" data-days="20"><h3>Telegram Mini App</h3><span>Мини-приложение с каталогом и корзиной. Заказы приходят в Telegram.</span><small>от 20 дней</small><div class="rate"><s>от 120 000 ₽</s><data value="48000" data-old="120000">от 48 000 ₽</data></div></a>
+        <a href="#calculator" data-days="30"><h3>Веб-сервис</h3><span>Личный кабинет с авторизацией, историей заказов и панелью управления.</span><small>от 30 дней</small><div class="rate"><s>от 220 000 ₽</s><data value="88000" data-old="220000">от 88 000 ₽</data></div></a>
+        <a href="#calculator" data-days="40"><h3>CRM под заказ</h3><span>База клиентов, воронка сделок, роли сотрудников и один отчёт.</span><small>от 40 дней</small><div class="rate"><s>от 350 000 ₽</s><data value="140000" data-old="350000">от 140 000 ₽</data></div></a>
+        <a href="#calculator" data-days="45"><h3>Мобильное приложение</h3><span>Первая версия для iOS или Android. Один основной сценарий и подключение к вашему API.</span><small>от 45 дней</small><div class="rate"><s>от 350 000 ₽</s><data value="140000" data-old="350000">от 140 000 ₽</data></div></a>
+        <a href="#calculator" data-days="8"><h3>Редизайн</h3><span>Обновляем дизайн и вёрстку одной страницы без замены движка сайта.</span><small>от 8 дней</small><div class="rate"><s>от 45 000 ₽</s><data value="18000" data-old="45000">от 18 000 ₽</data></div></a>
       </div>
     </section>
     <section id="calculator" class="estimate" hidden>
@@ -92,14 +92,14 @@
             <p id="scope"></p>
             <fieldset>
               <legend>Дополнительные функции</legend>
-              <label><input type="checkbox" value="20000" data-days="3"><span>Расчёт цены по формуле</span><small></small></label>
-              <label><input type="checkbox" value="25000" data-days="4"><span>Передача заявок во внешнюю CRM</span><small></small></label>
-              <label><input type="checkbox" value="45000" data-days="6"><span>Онлайн-оплата через один банк</span><small></small></label>
+              <label><input type="checkbox" value="8000" data-old="20000" data-days="3"><span>Расчёт цены по формуле</span><small></small></label>
+              <label><input type="checkbox" value="10000" data-old="25000" data-days="4"><span>Передача заявок во внешнюю CRM</span><small></small></label>
+              <label><input type="checkbox" value="18000" data-old="45000" data-days="6"><span>Онлайн-оплата через один банк</span><small></small></label>
             </fieldset>
           </div>
           <div class="summary">
             <h3>Предварительная смета</h3>
-            <div aria-live="polite" aria-atomic="true"><strong id="total"></strong><p id="days"></p></div>
+            <div aria-live="polite" aria-atomic="true"><div class="before"><s id="old-total"></s> <b class="sale">−60%</b></div><strong id="total"></strong><p id="saving"></p><p id="days"></p></div>
             <p>Домен, хостинг, лицензии и комиссии сторонних сервисов оплачиваются отдельно.</p>
             <a class="btn primary" id="apply" href="#contact">Обсудить смету<svg><use href="#diagonal"/></svg></a>
           </div>

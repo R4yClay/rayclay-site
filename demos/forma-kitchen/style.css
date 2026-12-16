@@ -1,0 +1,87 @@
+:root {
+  --ink: #2e3027;
+  --paper: #f8f7f3;
+  --accent: #444c39;
+  --title: 'Lora', serif;
+}
+.logo {
+  letter-spacing: 0.14em;
+  font-weight: 740;
+}
+.logo span {
+  align-self: start;
+  font-size: 12px;
+}
+.cta,
+.pills button {
+  border-radius: 4px;
+}
+.atelier {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  background: #e9e7dd;
+}
+.atelier img {
+  height: 100%;
+  min-height: clamp(420px, 41vw, 700px);
+}
+.hero-copy {
+  padding: clamp(28px, 4vw, 80px);
+}
+.hero-copy a {
+  border-bottom: 1px solid;
+  padding-bottom: 4px;
+  margin-top: 8px;
+}
+h1,
+h2 {
+  font-weight: 500;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(42px, 5vw, 82px);
+}
+figure {
+  background: #ebe9e1;
+  padding: 24px;
+  font-size: 14px;
+}
+figcaption {
+  text-align: center;
+  font-size: 13px;
+}
+#swatchGroup button {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+}
+#swatchGroup button[aria-pressed='true'] {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+}
+.total {
+  flex-wrap: wrap;
+}
+@media (max-width: 720px) {
+  .atelier {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .atelier img {
+    height: 32vh;
+    min-height: 220px;
+  }
+  .hero-copy {
+    padding: 24px;
+  }
+  .hero-copy h1 {
+    font-size: 38px;
+  }
+  .hero-copy a {
+    margin-top: 0;
+  }
+  figure {
+    padding: 14px;
+  }
+}

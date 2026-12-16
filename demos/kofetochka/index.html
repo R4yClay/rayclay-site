@@ -1,157 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KofeТочка App — Мобильное приложение предзаказа и карты лояльности</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <meta name="robots" content="noindex,follow" />
-  <link rel="stylesheet" href="../../assets/fonts/demo.css" />
-  <style>
-    :root {
-      --bg: #18120e;
-      --cream: #fff9f2;
-      --caramel: #d97706;
-      --espresso: #271c16;
-      --muted: #b6a69a;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Onest', sans-serif; background: radial-gradient(circle at 30% 20%, #332217, var(--bg) 60%); color: #fff; min-height: 100vh; }
-    a { color: inherit; text-decoration: none; }
-    .demo-bar { background: #0d0a08; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.82rem; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .demo-bar .back-link { color: #34d399; font-weight: 700; }
-    .demo-bar .order-link { background: #10b981; color: #04150e; padding: 5px 12px; border-radius: 999px; font-weight: 700; }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>KofeТочка App — Мобильное приложение предзаказа и карты лояльности</title>
+    <link rel="stylesheet" href="../../assets/fonts/demo.css" />
+    <link rel="stylesheet" href="../base.css?v=9" />
+    <link rel="stylesheet" href="../apps.css?v=9" />
 
-    .stage { width: min(1100px, calc(100% - 36px)); margin: 0 auto; padding: 40px 0; display: grid; grid-template-columns: 1fr 370px; gap: 44px; align-items: center; }
-    .pitch span.tag { background: rgba(217,119,6,0.2); color: #fbbf24; padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
-    .pitch h1 { font-size: clamp(2rem, 3.4vw, 2.85rem); line-height: 1.14; margin: 16px 0; }
-    .pitch p { color: var(--muted); font-size: 1.02rem; margin: 0 0 20px; }
-    .pitch ul { color: #e7ddd5; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; }
-
-    /* Мобильный экран */
-    .phone {
-      width: 100%;
-      max-width: 370px;
-      background: var(--cream);
-      color: var(--espresso);
-      border-radius: 36px;
-      border: 8px solid #2e221b;
-      box-shadow: 0 30px 70px rgba(0,0,0,0.6);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      height: 650px;
-    }
-    .p-head { background: var(--espresso); color: #fff; padding: 20px 18px 16px; }
-    .p-head small { color: #fbbf24; font-size: 0.75rem; font-weight: 700; }
-    .p-head h2 { margin: 4px 0 0; font-size: 1.15rem; }
-    .loyalty-card {
-      margin: -10px 16px 12px;
-      margin-top: 14px;
-      background: linear-gradient(135deg, #d97706, #b45309);
-      color: #fff;
-      border-radius: 18px;
-      padding: 15px;
-    }
-    .cups { display: flex; gap: 7px; margin-top: 10px; }
-    .cup { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.22); display: grid; place-items: center; font-size: 1rem; }
-    .cup.filled { background: #fff; color: #b45309; }
-
-    .p-body { padding: 0 16px 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .drink { background: #fff; border: 1px solid #efe4d6; border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .drink strong { display: block; font-size: 0.95rem; }
-    .drink small { color: #7c6b5d; font-size: 0.78rem; }
-    .add-btn { background: var(--caramel); color: #fff; border: none; padding: 8px 13px; border-radius: 10px; font-family: inherit; font-weight: 700; cursor: pointer; }
-
-    .p-foot { padding: 12px 16px 16px; background: #fff; border-top: 1px solid #efe4d6; }
-    .order-btn { width: 100%; background: var(--espresso); color: #fff; border: none; padding: 13px; border-radius: 13px; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
-    .ready-msg { display: none; margin-top: 8px; font-size: 0.78rem; color: #15803d; font-weight: 700; text-align: center; }
-    @media (max-width: 860px) { .stage { grid-template-columns: 1fr; justify-items: center; } }
-  </style>
-</head>
-<body>
-  <div class="demo-bar">
-    <span>Демо-проект витрины <strong>RayClay Studio</strong> (мобильное приложение кофейни / пекарни)</span>
-    <div style="display:flex;gap:14px;align-items:center;">
-      <a href="../../index.html#cases" class="back-link">← Назад в портфолио</a>
-      <a href="../../index.html#contact" class="order-link">Хочу такое приложение</a>
-    </div>
-  </div>
-
-  <div class="stage">
-    <div class="pitch">
-      <span class="tag">Мобильное приложение &amp; Mini App • HoReCa</span>
-      <h1>KofeТочка — предзаказ напитка к приходу и штампы лояльности в телефоне</h1>
-      <p>Гость заказывает кофе по дороге от метро и забирает готовый стакан без очереди, а пластиковые карточки больше не теряются.</p>
-      <ul>
-        <li>Цифровая карта «6-й кофе в подарок» повышает возвращаемость гостей на 35%.</li>
-        <li>Работает и как мобильное приложение, и прямо внутри Telegram без скачивания из App Store.</li>
-        <li>Бариста видит заказ на планшете у кофемашины за секунду.</li>
-      </ul>
-    </div>
-
-    <div class="phone">
-      <div class="p-head">
-        <small>📍 Кофейня на Невском, 64 • Готовность ~6 мин</small>
-        <h2>Доброе утро, Марина!</h2>
-      </div>
-
-      <div class="loyalty-card">
-        <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;">
-          <span>Карта гостя • 5 из 6 штампов</span>
-          <span>Ещё 1 до подарка!</span>
-        </div>
-        <div class="cups">
-          <span class="cup filled">☕</span>
-          <span class="cup filled">☕</span>
-          <span class="cup filled">☕</span>
-          <span class="cup filled">☕</span>
-          <span class="cup filled">☕</span>
-          <span class="cup" id="sixthCup">🎁</span>
+    <script defer src="../ui.js?v=9"></script>
+    <script defer src="../cart.js?v=9"></script>
+  </head>
+  <body class="kofetochka">
+    <script src="../embed.js?v=9"></script>
+    <nav class="demo-bar" aria-label="Портфолио RayClay Studio">
+      <a href="../../index.html#cases">← Все работы</a>
+      <span>RayClay Studio · Интерактивное демо</span>
+      <a href="../../index.html#contact">Обсудить проект ↗</a>
+    </nav>
+    <main class="stage">
+      <div class="poster">
+        <div class="eyebrow">Кофейня · Предзаказ</div>
+        <div>
+          <h1>KofeТочка</h1>
+          <p>Выберите напиток и выпечку, чтобы забрать заказ по пути на работу.</p>
         </div>
       </div>
+      <section class="phone">
+        <div class="eyebrow">KofeТочка · Невский, 64 · 6 минут</div>
+        <h2>Привет, Марина!</h2>
 
-      <div class="p-body">
-        <div class="drink">
-          <div><strong>Капучино 350 мл</strong><small>На фермерском или овсяном молоке</small></div>
-          <button class="add-btn" data-p="240">+ 240 ₽</button>
+        <div class="benefit">
+          <div id="reward">Карта гостя · 5 из 6 штампов</div>
+          <div class="stamps" aria-hidden="true">
+            <span
+              ><svg
+                viewBox="0 0 26 26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M3 9h15v6a7.5 7.5 0 0 1-15 0zM18 10h2a3.5 3.5 0 0 1 0 7h-2M7 3v2m6-2v2"
+                /></svg></span
+            ><span
+              ><svg
+                viewBox="0 0 26 26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M3 9h15v6a7.5 7.5 0 0 1-15 0zM18 10h2a3.5 3.5 0 0 1 0 7h-2M7 3v2m6-2v2"
+                /></svg></span
+            ><span
+              ><svg
+                viewBox="0 0 26 26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M3 9h15v6a7.5 7.5 0 0 1-15 0zM18 10h2a3.5 3.5 0 0 1 0 7h-2M7 3v2m6-2v2"
+                /></svg></span
+            ><span
+              ><svg
+                viewBox="0 0 26 26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M3 9h15v6a7.5 7.5 0 0 1-15 0zM18 10h2a3.5 3.5 0 0 1 0 7h-2M7 3v2m6-2v2"
+                /></svg></span
+            ><span
+              ><svg
+                viewBox="0 0 26 26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M3 9h15v6a7.5 7.5 0 0 1-15 0zM18 10h2a3.5 3.5 0 0 1 0 7h-2M7 3v2m6-2v2"
+                /></svg></span
+            ><span class="empty" id="sixthCup">✦</span>
+          </div>
         </div>
-        <div class="drink">
-          <div><strong>Раф Солёная карамель</strong><small>Хит осени • 400 мл</small></div>
-          <button class="add-btn" data-p="290">+ 290 ₽</button>
+        <div class="pills" id="categories">
+          <button data-group="all">Всё меню</button><button data-group="coffee">Кофе</button
+          ><button data-group="bakery">Выпечка</button>
         </div>
-        <div class="drink">
-          <div><strong>Миндальный круассан</strong><small>Свежая выпечка утра</small></div>
-          <button class="add-btn" data-p="210">+ 210 ₽</button>
+        <div class="items">
+          <div class="item" data-price="240" data-group="coffee">
+            <img src="../../assets/demo/cappuccino.webp" alt="" />
+            <div><strong>Капучино</strong><small>350 мл · Классический</small><b>240 ₽</b></div>
+            <div class="counter">
+              <button class="minus" aria-label="Убрать Капучино">−</button><output>1</output
+              ><button class="plus" aria-label="Добавить Капучино">+</button>
+            </div>
+          </div>
+          <div class="item" data-price="290" data-group="coffee">
+            <img src="../../assets/demo/caramel.webp" alt="" />
+            <div><strong>Карамельный раф</strong><small>400 мл · Сливки</small><b>290 ₽</b></div>
+            <div class="counter">
+              <button class="minus" aria-label="Убрать Карамельный раф">−</button><output>0</output
+              ><button class="plus" aria-label="Добавить Карамельный раф">+</button>
+            </div>
+          </div>
+          <div class="item" data-price="210" data-group="bakery">
+            <img src="../../assets/demo/croissant.webp" alt="" />
+            <div><strong>Круассан</strong><small>Миндальный · 110 г</small><b>210 ₽</b></div>
+            <div class="counter">
+              <button class="minus" aria-label="Убрать Круассан">−</button><output>0</output
+              ><button class="plus" aria-label="Добавить Круассан">+</button>
+            </div>
+          </div>
+          <div class="item" data-price="230" data-group="coffee">
+            <img src="../../assets/demo/flat.webp" alt="" />
+            <div><strong>Флэт уайт</strong><small>250 мл · Двойной эспрессо</small><b>230 ₽</b></div>
+            <div class="counter">
+              <button class="minus" aria-label="Убрать Флэт уайт">−</button><output>0</output
+              ><button class="plus" aria-label="Добавить Флэт уайт">+</button>
+            </div>
+          </div>
         </div>
-        <div class="drink">
-          <div><strong>Флэт Уайт</strong><small>Двойной эспрессо • 250 мл</small></div>
-          <button class="add-btn" data-p="230">+ 230 ₽</button>
+        <div class="order">
+          <button class="cta" id="coffeePayBtn">
+            Заказать к приходу <span id="coffeeSum" aria-live="polite"></span>
+          </button>
         </div>
-      </div>
-
-      <div class="p-foot">
-        <button class="order-btn" id="coffeePayBtn">Заказать к приходу • <span id="coffeeSum">240</span> ₽</button>
-        <div class="ready-msg" id="coffeeMsg">☕ Заказ #104 у бариста! 6-й штамп начислен — следующий кофе бесплатно.</div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    if (window.self !== window.top) document.querySelectorAll('footer a[href="../../index.html"]').forEach(link => link.removeAttribute('href'));
-    if (window.self !== window.top) document.querySelector('.demo-bar').style.display = 'none';
-    let sum = 240;
-    const sumEl = document.getElementById('coffeeSum');
-    document.querySelectorAll('.add-btn').forEach((b) => {
-      b.addEventListener('click', () => {
-        sum += Number(b.dataset.p);
-        sumEl.textContent = sum;
-      });
-    });
-    document.getElementById('coffeePayBtn').addEventListener('click', () => {
-      document.getElementById('sixthCup').classList.add('filled');
-      document.getElementById('coffeeMsg').style.display = 'block';
-    });
-  </script>
-</body>
+      </section>
+    </main>
+    <footer class="demo-end">
+      Демонстрационный проект RayClay Studio <a href="../../index.html#contact">Хочу похожий ↗</a>
+    </footer>
+    <dialog id="result" aria-labelledby="result-title">
+      <div class="eyebrow">Демо · RayClay Studio</div>
+      <h2 id="result-title"></h2>
+      <p id="result-details"></p>
+      <small>Это пример. Данные не отправляются, оплата не списывается.</small>
+      <button class="cta wide">Готово</button>
+    </dialog>
+  </body>
 </html>
