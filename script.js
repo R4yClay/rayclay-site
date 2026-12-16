@@ -101,7 +101,9 @@ function showScreen(button) {
 }
 screens.forEach(button => button.onclick = () => showScreen(button));
 
-function showProject(project) {
+let viewerList;
+function showProject(project, list = selection) {
+  viewerList = list;
   current = project;
   const pet = project.id === 'petcare';
   $('#project-title').textContent = (pet ? 'Кейс · ' : 'Демо · ') + project.title;
@@ -121,8 +123,8 @@ $('#projects').onclick = event => {
   if (card) showProject(selection.find(project => project.id === card.dataset.id));
 };
 function step(delta) {
-  const index = (selection.indexOf(current) + delta + selection.length) % selection.length;
-  showProject(selection[index]);
+  const index = (viewerList.indexOf(current) + delta + viewerList.length) % viewerList.length;
+  showProject(viewerList[index], viewerList);
 }
 $('#prev').onclick = () => step(-1);
 $('#next').onclick = () => step(1);
@@ -339,3 +341,40 @@ if (!savedChoice) showCookiePanel();
 $('#calculator').addEventListener('change', saveEstimate);
 $$('#prices a').forEach(row => row.addEventListener('click', saveEstimate));
 filters.forEach(button => button.addEventListener('click', saveFilter));
+
+// A preview may be opened while the visitor has a different portfolio filter selected.
+const pairs = [
+  ['nordhaus', 'kofetochka'],
+  ['skladpro', 'barber-app'],
+  ['kedr', 'vkusdomoy']
+];
+const displays = $$('.devices a');
+let pairIndex = 0;
+function renderPair() {
+  displays.forEach((link, index) => {
+    const id = pairs[pairIndex][index];
+    const project = projects.find(item => item.id === id);
+    link.dataset.project = id;
+    link.href = 'demos/' + id + '/';
+    link.setAttribute('aria-label', 'Открыть демо ' + project.title);
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.title = 'Открыть ' + project.title;
+    link.querySelector('img').src = 'assets/showcase/' + id + '.webp';
+  });
+  const position = String(pairIndex + 1).padStart(2, '0');
+  const length = String(pairs.length).padStart(2, '0');
+  $('#pair-count').innerHTML = position + ' <span>/ ' + length + '</span>';
+}
+displays.forEach(link => link.onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  showProject(projects.find(project => project.id === link.dataset.project), projects);
+});
+function changePair(direction) {
+  pairIndex = (pairIndex + direction + pairs.length) % pairs.length;
+  renderPair();
+}
+$('#pair-prev').onclick = () => changePair(-1);
+$('#pair-next').onclick = () => changePair(1);
+$('.showcase-nav').hidden = false;
+renderPair();
