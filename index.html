@@ -19,8 +19,9 @@
   <meta name="theme-color" content="#ffffff">
   <script src="theme.js?v=10"></script>
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=9">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script defer src="script.js?v=11"></script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script defer src="swipe.js?v=12"></script>
+  <script defer src="script.js?v=12"></script>
 </head>
 <body id="top">
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -237,7 +238,7 @@
   <dialog id="viewer" aria-labelledby="project-title">
     <div class="tools">
       <button class="round close" aria-label="Закрыть проект"><svg><use href="#plus"/></svg></button>
-      <strong id="project-title"></strong>
+      <strong id="project-title" aria-live="polite"></strong>
       <button class="round" id="prev" aria-label="Предыдущий проект"><svg class="left"><use href="#arrow"/></svg></button>
       <button class="round" id="next" aria-label="Следующий проект"><svg><use href="#arrow"/></svg></button>
       <a id="open" class="round" target="_blank" rel="noopener noreferrer" aria-label="Открыть отдельно"><svg><use href="#diagonal"/></svg></a>

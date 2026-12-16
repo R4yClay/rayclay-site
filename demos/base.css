@@ -36,6 +36,9 @@ body.embedded .demo-bar,
 body.embedded .demo-end {
   display: none !important;
 }
+body.embedded {
+  touch-action: pan-y pinch-zoom;
+}
 body:has(dialog[open]) {
   overflow: hidden;
 }

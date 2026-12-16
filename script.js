@@ -113,7 +113,7 @@ function showProject(project, list = selection) {
     frame.removeAttribute('src');
     showScreen(screens[0]);
   } else {
-    frame.src = 'demos/' + project.id + '/index.html?v=9';
+    frame.src = 'demos/' + project.id + '/index.html?v=12';
     $('#open').href = frame.src;
   }
   if (!viewer.open) viewer.showModal();
@@ -126,6 +126,14 @@ function step(delta) {
   const index = (viewerList.indexOf(current) + delta + viewerList.length) % viewerList.length;
   showProject(viewerList[index], viewerList);
 }
+bindSwipe(viewer, step);
+window.addEventListener('message', event => {
+  // A sandboxed demo has an opaque origin. Accept only the active frame and its current path.
+  if (!viewer.open || frame.hidden || event.source !== frame.contentWindow || event.origin !== 'null') return;
+  const message = event.data;
+  if (message?.type !== 'rayclay:swipe' || message.path !== new URL(frame.src).pathname) return;
+  if (message.direction === 1 || message.direction === -1) step(message.direction);
+});
 $('#prev').onclick = () => step(-1);
 $('#next').onclick = () => step(1);
 viewer.onkeydown = event => {
@@ -356,7 +364,7 @@ const pairDelay = 5000;
 let pairIndex = 0;
 let paused = reducedMotion.matches;
 let hovering = false;
-let gesture = null;
+let touching = false;
 let inView = false;
 let pairTimer;
 
@@ -400,7 +408,7 @@ function renderPair() {
 
 function schedulePair() {
   clearTimeout(pairTimer);
-  if (paused || !inView || document.hidden || hovering || gesture ||
+  if (paused || !inView || document.hidden || hovering || touching ||
       devices.querySelector(':focus-visible') || $('dialog[open]')) return;
   pairTimer = setTimeout(() => {
     if (!$('dialog[open]')) changePair(1);
@@ -453,33 +461,15 @@ devices.addEventListener('pointerleave', event => {
 devices.addEventListener('focusin', schedulePair);
 devices.addEventListener('focusout', () => queueMicrotask(schedulePair));
 
-// Keep native vertical scrolling and pinch zoom. Only a horizontal swipe changes the pair.
-let swiped = false;
-devices.addEventListener('pointerdown', event => {
-  swiped = false;
-  if (event.pointerType === 'mouse') return;
-  gesture = event.isPrimary ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
-  schedulePair();
-});
-devices.addEventListener('pointercancel', () => {
-  gesture = null;
-  schedulePair();
-});
-devices.addEventListener('pointerup', event => {
-  if (gesture?.id !== event.pointerId) return;
-  const dx = event.clientX - gesture.x;
-  const dy = event.clientY - gesture.y;
-  gesture = null;
-  swiped = Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.4;
-  if (swiped) changePair(dx < 0 ? 1 : -1);
-  else schedulePair();
+bindSwipe(devices, changePair, {
+  distance: 36,
+  onTouch(active) {
+    touching = active;
+    schedulePair();
+  }
 });
 
 displays.forEach(link => link.onclick = event => {
-  if (swiped && event.detail) {
-    event.preventDefault();
-    return;
-  }
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   clearTimeout(pairTimer);
